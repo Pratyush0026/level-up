@@ -1,0 +1,183 @@
+/* OtpPage.css */
+.otp-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+.otp-hero {
+  flex: 0 0 40%;
+  background: var(--gradient-hero);
+  border-radius: 0 0 32px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.otp-hero::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.otp-sheet {
+  flex: 1;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 32px;
+}
+
+.otp-sheet-notch {
+  display: flex;
+  justify-content: center;
+  margin-top: -28px;
+  margin-bottom: 24px;
+}
+
+.otp-logo-badge {
+  width: 56px; height: 56px;
+  background: var(--primary-base);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(129,0,209,0.35);
+  border: 3px solid #fff;
+}
+
+.otp-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.otp-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--neutral-700);
+  text-align: center;
+}
+
+.otp-sub {
+  font-size: 13px;
+  color: var(--neutral-500);
+  text-align: center;
+}
+
+.otp-phone {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-base);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.otp-boxes {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.otp-box {
+  width: 46px;
+  height: 54px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--primary-base);
+  outline: none;
+  background: var(--neutral-100);
+  transition: border-color 0.2s, background 0.2s;
+  caret-color: transparent;
+}
+
+.otp-box:focus { border-color: var(--primary-base); background: #fff; }
+.otp-box.filled { border-color: var(--primary-base); background: var(--purple-light); }
+.otp-box.error { border-color: #ef4444; }
+
+.otp-error {
+  font-size: 13px;
+  color: #ef4444;
+  text-align: center;
+  margin-top: -4px;
+}
+
+.btn-primary {
+  height: 52px;
+  background: var(--primary-base);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 8px;
+}
+
+.btn-primary.outline {
+  background: var(--neutral-200);
+  color: var(--neutral-500);
+}
+
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary:not(:disabled):active { transform: scale(0.98); }
+
+.btn-spinner {
+  width: 20px; height: 20px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.otp-resend {
+  font-size: 13px;
+  color: var(--neutral-500);
+  text-align: center;
+  margin-top: 16px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary-base);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn.disabled {
+  color: var(--neutral-400);
+  cursor: default;
+}
+
+.w-full { width: 100%; }
+
+.dev-otp-banner {
+  background: var(--neutral-100);
+  border: 1px dashed var(--primary-base);
+  color: var(--neutral-700);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+

@@ -1,0 +1,68 @@
+/* Navbar.css */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #fff;
+  border-top: 1px solid var(--neutral-200);
+  padding: 8px 0 20px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  min-width: 52px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--neutral-400);
+  transition: color 0.2s;
+}
+
+.nav-tab.active .nav-label {
+  color: #F4A230;
+}
+
+/* Center Rewards button */
+.nav-center {
+  position: relative;
+  top: -12px;
+}
+
+.nav-center-btn {
+  width: 52px; height: 52px;
+  background: #F4A230;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(244,162,48,0.45);
+  transition: transform 0.15s;
+}
+
+.nav-center:active .nav-center-btn {
+  transform: scale(0.93);
+}
+
+.nav-center-btn svg {
+  stroke: #fff !important;
+  fill: none !important;
+}

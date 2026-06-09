@@ -1,0 +1,203 @@
+/* EnergyIndexPage.css */
+.ei-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F6F6F9;
+}
+
+.ei-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px;
+}
+
+/* Header */
+.ei-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+}
+
+.ei-back {
+  width: 36px; height: 36px;
+  background: #fff;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px;
+}
+
+.ei-title { font-size: 17px; font-weight: 800; color: #1A1A2E; }
+
+.ei-info {
+  width: 36px; height: 36px;
+  background: none;
+  border: 1.5px solid var(--primary-300);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--primary-base); font-size: 15px;
+}
+
+/* Score card */
+.ei-score-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ei-score-left { display: flex; align-items: center; gap: 12px; }
+
+.ei-score-icon {
+  width: 40px; height: 40px;
+  background: #F1F9F3;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.ei-score-title { font-size: 14px; font-weight: 700; color: #1A1A2E; margin-bottom: 2px; }
+.ei-score-stat { font-size: 15px; font-weight: 800; color: #1A1A2E; margin-bottom: 2px; }
+.ei-score-sub { font-size: 12px; color: var(--neutral-500); }
+
+.ei-badge {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 99px;
+}
+.ei-badge.good { color: #3DA16C; background: #F1F9F3; }
+
+/* Chart */
+.ei-chart-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ei-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ei-chart-title { font-size: 15px; font-weight: 700; color: #1A1A2E; }
+
+.ei-period-btn {
+  background: var(--neutral-100);
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-600);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+}
+
+.ei-chart-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ei-y-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--neutral-400);
+  padding: 8px 0;
+  text-align: right;
+  min-width: 28px;
+}
+
+.ei-x-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 10px;
+  color: var(--neutral-400);
+  margin-top: 4px;
+}
+
+/* Factors */
+.ei-section-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.ei-factors {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.ei-factor-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+.ei-factor-row:last-child { border-bottom: none; }
+
+.ei-factor-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.ei-factor-label { flex: 1; font-size: 14px; font-weight: 600; color: #1A1A2E; }
+.ei-factor-value { font-size: 13px; color: var(--neutral-500); font-weight: 500; }
+
+/* Recs */
+.ei-recs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ei-rec-card {
+  border-radius: 14px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ei-rec-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.ei-rec-title { font-size: 12px; font-weight: 700; color: #1A1A2E; line-height: 1.3; }
+.ei-rec-desc { font-size: 11px; color: var(--neutral-500); line-height: 1.4; }
+
+/* Tip */
+.ei-tip-card {
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.ei-tip-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+.ei-tip-quote { font-size: 28px; color: rgba(255,255,255,0.4); line-height: 1; flex-shrink: 0; margin-top: -4px; }
+.ei-tip-label { font-size: 11px; opacity: 0.7; margin-bottom: 3px; }
+.ei-tip-text { font-size: 14px; font-weight: 700; line-height: 1.4; }

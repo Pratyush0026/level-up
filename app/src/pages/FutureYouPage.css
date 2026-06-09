@@ -1,0 +1,509 @@
+/* FutureYouPage.css */
+
+.fy-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F6F6F9;
+}
+
+.fy-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+}
+
+/* ── Header ── */
+.fy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 16px 12px;
+  background: #fff;
+  border-bottom: 1px solid #F0F0F5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.fy-back {
+  width: 36px; height: 36px;
+  background: #F6F6F9;
+  border: none;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #1A1A2E;
+}
+
+.fy-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1A1A2E;
+}
+
+.fy-info-btn {
+  width: 30px; height: 30px;
+  border: 1.5px solid #E0E0EC;
+  border-radius: 50%;
+  background: none;
+  color: #8100D1;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── Hero Banner ── */
+.fy-hero {
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  padding: 24px 20px 28px;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.fy-hero::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 140px; height: 140px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.fy-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: -20px;
+  width: 100px; height: 100px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+.fy-hero-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+
+.fy-hero-head {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.fy-hero-accent {
+  color: #F4C842;
+}
+
+.fy-hero-sub {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ── Tabs ── */
+.fy-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+
+.fy-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #E0E0EC;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fy-tab.active-current {
+  background: #FDF4FF;
+  border-color: #C084FC;
+  color: #8100D1;
+}
+
+.fy-tab.active-opt {
+  background: #F1FCF5;
+  border-color: #3DA16C;
+  color: #3DA16C;
+}
+
+/* ── Loading / Error ── */
+.fy-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: #888;
+  font-size: 14px;
+}
+
+.fy-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid #EDE0F8;
+  border-top-color: #8100D1;
+  border-radius: 50%;
+  animation: fy-spin 0.8s linear infinite;
+}
+
+@keyframes fy-spin {
+  to { transform: rotate(360deg); }
+}
+
+.fy-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #888;
+}
+
+.fy-error button {
+  background: #8100D1;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+}
+
+/* ── Compare Grid ── */
+.fy-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 16px 8px;
+}
+
+.fy-compare-card {
+  border-radius: 16px;
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 2px solid transparent;
+}
+
+.fy-compare-card:active {
+  transform: scale(0.97);
+}
+
+.fy-compare-current {
+  background: #FDF4FF;
+  border-color: #EDD9F8;
+}
+
+.fy-compare-opt {
+  background: #F1FCF5;
+  border-color: #C3EDD5;
+}
+
+.fy-card-active.fy-compare-current {
+  border-color: #C084FC;
+  box-shadow: 0 4px 16px rgba(192,132,252,0.25);
+}
+
+.fy-card-active.fy-compare-opt {
+  border-color: #3DA16C;
+  box-shadow: 0 4px 16px rgba(61,161,108,0.2);
+}
+
+.fy-card-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-bottom: 6px;
+}
+
+.fy-card-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.fy-card-list li {
+  font-size: 10.5px;
+  color: #1A1A2E;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+/* ── Life Score Card ── */
+.fy-score-card {
+  background: #fff;
+  border-radius: 16px;
+  margin: 8px 16px;
+  padding: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.fy-score-vs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fy-score-block {
+  flex: 1;
+  text-align: center;
+}
+
+.fy-score-lbl {
+  font-size: 11px;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fy-score-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1A1A2E;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.fy-score-green {
+  color: #3DA16C;
+}
+
+.fy-score-sub {
+  font-size: 11px;
+  color: #888;
+}
+
+.fy-vs-circle {
+  width: 36px; height: 36px;
+  background: #F6F6F9;
+  border-radius: 50%;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  color: #8100D1;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.fy-score-gain {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #F1FCF5, #E8F9EF);
+  border: 1px solid #C3EDD5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3DA16C;
+  text-align: center;
+}
+
+/* ── Section title ── */
+.fy-section-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A1A2E;
+  padding: 16px 16px 8px;
+}
+
+/* ── Metrics ── */
+.fy-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.fy-metric-row {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.fy-metric-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.fy-metric-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fy-metric-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 8px;
+}
+
+.fy-metric-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fy-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fy-bar {
+  height: 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: width 1s ease;
+}
+
+.fy-bar-current {
+  background: #C084FC;
+  opacity: 0.5;
+}
+
+.fy-bar-opt {
+  background: #3DA16C;
+}
+
+.fy-bar-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  white-space: nowrap;
+}
+
+.fy-bar-green {
+  color: #3DA16C;
+}
+
+.fy-metric-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.badge-more {
+  background: #F1FCF5;
+  color: #3DA16C;
+}
+
+.badge-less {
+  background: #FFF5EC;
+  color: #D48410;
+}
+
+/* ── AI Prediction card ── */
+.fy-prediction-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, #F5F0FF, #EDE0FF);
+  border: 1px solid #DCC6F8;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 8px 16px 0;
+}
+
+.fy-pred-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.fy-pred-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8100D1;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.fy-pred-text {
+  font-size: 13px;
+  color: #3A3A5C;
+  line-height: 1.5;
+}
+
+/* ── Action steps ── */
+.fy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.fy-action-row {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.fy-action-num {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, #8100D1, #4D007D);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.fy-action-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fy-action-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 2px;
+}
+
+.fy-action-desc {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.4;
+}
+
+.fy-action-impact {
+  font-size: 11px;
+  font-weight: 700;
+  color: #3DA16C;
+  background: #F1FCF5;
+  padding: 4px 8px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}

@@ -1,0 +1,405 @@
+/* StoriesPage.css */
+
+.stories-root {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stories-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── Progress row ── */
+.stories-progress-row {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 14px 16px 8px;
+  flex-shrink: 0;
+}
+
+.stories-prog-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stories-prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.1s linear;
+}
+
+/* ── Top bar ── */
+.stories-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 0;
+  flex-shrink: 0;
+}
+
+.stories-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.stories-close-btn:active { background: rgba(0,0,0,0.5); }
+
+.stories-share-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  background: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1A2E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: opacity 0.2s;
+}
+
+.stories-share-btn:active { opacity: 0.85; }
+
+/* ── Body ── */
+.stories-body {
+  flex: 1;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* ── Common story content ── */
+.story-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 0;
+  animation: storyFadeIn 0.3s ease;
+}
+
+@keyframes storyFadeIn {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Story 1: Month intro ── */
+.story-1 {
+  justify-content: flex-start;
+  padding-top: 36px;
+}
+
+.story-sparkles {
+  margin-bottom: 20px;
+}
+
+.story-1-text {}
+
+.s1-hi {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.s1-sub {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.s1-highlight {
+  font-size: 44px;
+  font-weight: 900;
+  color: #C084FC;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.story-swipe-hint {
+  margin-top: auto;
+  padding-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+}
+
+.story-swipe-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+}
+
+/* ── Story 2: Energy index ── */
+.story-2 {
+  justify-content: flex-start;
+  padding-top: 44px;
+  gap: 12px;
+}
+
+.story-icon-lg {
+  margin-bottom: 8px;
+}
+
+.story-2-text {}
+
+.s2-stat {
+  font-size: 72px;
+  font-weight: 900;
+  color: #3DA16C;
+  line-height: 1;
+}
+
+.s2-label {
+  font-size: 36px;
+  font-weight: 800;
+  color: #3DA16C;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.s2-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* ── Story 3: Streak ── */
+.story-3 {
+  justify-content: flex-start;
+  padding-top: 44px;
+  gap: 12px;
+}
+
+.story-3-text {}
+
+.s3-stat {
+  font-size: 64px;
+  font-weight: 900;
+  color: #F4A230;
+  line-height: 1;
+}
+
+.s3-label {
+  font-size: 44px;
+  font-weight: 900;
+  color: #F4A230;
+  line-height: 1.1;
+}
+
+.s3-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.s3-date {
+  font-size: 15px;
+  font-weight: 700;
+  color: #F4A230;
+  margin-top: 4px;
+}
+
+/* ── Story 4: Momentum Machine ── */
+.story-4 {
+  justify-content: flex-start;
+  padding-top: 44px;
+  gap: 8px;
+}
+
+.story-4-text {}
+
+.s4-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.4;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.s4-stat {
+  font-size: 44px;
+  font-weight: 900;
+  color: #F4A230;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.s4-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+/* ── Story 5: Life Score ── */
+.story-5 {
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+.story-5-text {}
+
+.s5-label {
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.s5-stat {
+  font-size: 52px;
+  font-weight: 900;
+  color: #3DA16C;
+  line-height: 1.1;
+}
+
+.s5-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.s5-rank {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.s5-company {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.story-5-chart {
+  margin-top: auto;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+/* ── Story 6: Work-Life ── */
+.story-6 {
+  justify-content: flex-start;
+  padding-top: 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-6-burst {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(ellipse at center, rgba(192,132,252,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Radial lines decoration */
+.story-6::before {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  background: repeating-conic-gradient(
+    rgba(192,132,252,0.08) 0deg 10deg,
+    transparent 10deg 20deg
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.story-6-text {}
+
+.s6-label {
+  font-size: 26px;
+  font-weight: 800;
+  color: #C084FC;
+  line-height: 1.2;
+  margin-top: 12px;
+}
+
+.s6-stat {
+  font-size: 64px;
+  font-weight: 900;
+  color: #C084FC;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.s6-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+/* ── Bottom arrow ── */
+.stories-bottom {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 20px;
+  flex-shrink: 0;
+}
+
+.stories-down-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  backdrop-filter: blur(4px);
+}
+
+.stories-down-btn:active { opacity: 0.7; }

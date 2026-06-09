@@ -1,0 +1,395 @@
+/* CompleteTaskPage.css */
+
+.ctask-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+/* ── Header ── */
+.ctask-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--neutral-100);
+  flex-shrink: 0;
+}
+
+.ctask-back-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.ctask-back-btn:active { background: var(--neutral-100); }
+
+.ctask-header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1A2E;
+  flex: 1;
+  text-align: center;
+}
+
+/* ── Scroll area ── */
+.ctask-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Complete task banner ── */
+.ctask-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--purple-light);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.ctask-banner-icon {
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(129, 0, 209, 0.12);
+}
+
+.ctask-banner-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 2px;
+}
+
+.ctask-banner-sub {
+  font-size: 12px;
+  color: var(--neutral-500);
+  line-height: 1.4;
+}
+
+/* ── Task info row ── */
+.ctask-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.ctask-info-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A1A2E;
+  margin-bottom: 5px;
+}
+
+.ctask-info-due {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--neutral-500);
+}
+
+.ctask-info-reward {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+/* ── Field group ── */
+.ctask-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctask-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.ctask-optional {
+  font-weight: 400;
+  color: var(--neutral-400);
+}
+
+/* ── Textarea ── */
+.ctask-textarea-wrap {
+  position: relative;
+}
+
+.ctask-textarea {
+  width: 100%;
+  min-height: 96px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 12px 14px 28px;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1A1A2E;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+
+.ctask-textarea:focus { border-color: var(--primary-base); }
+.ctask-textarea::placeholder { color: var(--neutral-300); }
+
+.ctask-char-count {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 11px;
+  color: var(--neutral-400);
+}
+
+/* ── Dropdown ── */
+.ctask-dropdown-wrap {
+  position: relative;
+}
+
+.ctask-dropdown-btn {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.ctask-dropdown-btn:focus { border-color: var(--primary-base); outline: none; }
+
+.ctask-dropdown-placeholder {
+  font-size: 13px;
+  color: var(--neutral-300);
+}
+
+.ctask-dropdown-selected {
+  font-size: 13px;
+  color: #1A1A2E;
+  font-weight: 500;
+}
+
+.ctask-dropdown-selected.small,
+.ctask-dropdown-placeholder.small {
+  font-size: 12px;
+}
+
+.ctask-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  z-index: 50;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.ctask-dropdown-item {
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1A1A2E;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ctask-dropdown-item:hover { background: var(--neutral-100); }
+.ctask-dropdown-item.selected {
+  background: var(--purple-light);
+  color: var(--primary-base);
+  font-weight: 600;
+}
+
+/* ── Two column row ── */
+.ctask-row-two {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ctask-half { flex: 1; min-width: 0; }
+
+/* ── Time button ── */
+.ctask-time-btn {
+  height: 48px !important;
+}
+
+.ctask-time-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Date input ── */
+.ctask-date-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.ctask-date-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  z-index: 2;
+}
+
+.ctask-date-placeholder {
+  font-size: 12px;
+  color: var(--neutral-300);
+  pointer-events: none;
+}
+
+.ctask-date-display {
+  font-size: 11px;
+  color: #1A1A2E;
+  font-weight: 500;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Impact ── */
+.ctask-impact-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctask-info-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.ctask-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ctask-impact-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 68px;
+}
+
+.ctask-impact-btn:active { transform: scale(0.97); }
+
+.ctask-impact-btn.selected {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.impact-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.impact-bar {
+  width: 5px;
+  border-radius: 2px;
+  transition: background 0.2s, height 0.2s;
+}
+
+.ctask-impact-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--neutral-500);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+/* ── Footer ── */
+.ctask-footer {
+  padding: 12px 20px 28px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--neutral-100);
+}
+
+.ctask-submit-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  background: var(--neutral-200);
+  color: var(--neutral-400);
+  transition: all 0.25s;
+}
+
+.ctask-submit-btn.active {
+  background: linear-gradient(135deg, #9B4DCA 0%, #6700A7 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(103, 0, 167, 0.35);
+}
+
+.ctask-submit-btn.active:active { transform: scale(0.98); }

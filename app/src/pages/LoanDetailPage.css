@@ -1,0 +1,225 @@
+/* LoanDetailPage.css */
+
+.ld-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+/* ── Header ── */
+.ld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--neutral-100);
+  flex-shrink: 0;
+}
+
+.ld-back-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.ld-back-btn:active { background: var(--neutral-100); }
+
+.ld-header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1A2E;
+  flex: 1;
+  text-align: center;
+}
+
+/* ── Scroll ── */
+.ld-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Provider card ── */
+.ld-provider-card {
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* Provider row */
+.ld-provider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px;
+}
+
+.ld-provider-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6700A7, #9B4DCA);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ld-provider-avatar span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.ld-provider-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 3px;
+}
+
+.ld-provider-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--neutral-500);
+}
+
+.ld-star { color: #F4A230; }
+.ld-rating { font-weight: 600; color: #1A1A2E; }
+.ld-dot { color: var(--neutral-300); }
+.ld-users { color: var(--neutral-500); }
+
+/* Pre-approved banner */
+.ld-preapproved-banner {
+  margin: 0 16px 14px;
+  background: #F0FBF5;
+  border: 1.5px solid #B2DFC6;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.ld-pa-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ld-pa-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3DA16C;
+}
+
+.ld-pa-amount {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-bottom: 3px;
+}
+
+.ld-pa-sub {
+  font-size: 11px;
+  color: var(--neutral-500);
+}
+
+/* Detail rows */
+.ld-detail-rows {
+  border-top: 1px solid var(--neutral-100);
+}
+
+.ld-detail-row {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.ld-detail-row.no-border {
+  border-bottom: none;
+}
+
+.ld-detail-label {
+  font-size: 12px;
+  color: var(--neutral-400);
+  margin-bottom: 5px;
+}
+
+.ld-divider {
+  display: none;
+}
+
+.ld-detail-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.ld-detail-value.strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ── Why section ── */
+.ld-why-section {
+  padding-bottom: 4px;
+}
+
+.ld-why-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 14px;
+}
+
+.ld-why-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ld-why-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #1A1A2E;
+  font-weight: 500;
+}
+
+/* ── Footer ── */
+.ld-footer {
+  padding: 12px 20px 28px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--neutral-100);
+}
+
+.ld-apply-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9B4DCA 0%, #6700A7 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(103, 0, 167, 0.3);
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.ld-apply-btn:active { transform: scale(0.98); }

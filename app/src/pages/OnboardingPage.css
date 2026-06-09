@@ -1,0 +1,180 @@
+/* OnboardingPage.css */
+.ob-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  padding: 24px 24px 0;
+}
+
+/* Progress */
+.ob-progress { margin-bottom: 20px; }
+.ob-step-label { font-size: 12px; color: var(--neutral-400); display: block; margin-bottom: 8px; }
+.ob-bar { width: 100%; height: 4px; background: var(--neutral-200); border-radius: 99px; overflow: hidden; }
+.ob-bar-fill { height: 100%; background: var(--primary-base); border-radius: 99px; transition: width 0.4s ease; }
+
+/* Title */
+.ob-title-area { margin-bottom: 16px; }
+.ob-title { font-size: 24px; font-weight: 800; color: #1A1A2E; line-height: 1.25; white-space: pre-line; }
+.ob-title-accent { color: var(--primary-base); }
+.ob-subtitle { font-size: 13px; color: var(--neutral-500); line-height: 1.5; margin-top: 6px; }
+
+/* Visual zone */
+.ob-visual { flex: 0 0 180px; position: relative; }
+
+/* Content zone */
+.ob-content { flex: 1; overflow-y: auto; padding-bottom: 8px; }
+
+/* Footer */
+.ob-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 28px;
+  flex-shrink: 0;
+}
+.ob-skip {
+  background: none; border: none;
+  font-size: 14px; font-weight: 600; color: var(--neutral-500);
+  font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; padding: 8px 0;
+}
+.ob-next {
+  background: var(--secondary-base); color: #fff; border: none;
+  border-radius: var(--radius-full); padding: 13px 30px;
+  font-size: 15px; font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(244,162,48,0.4);
+  transition: transform 0.1s;
+}
+.ob-next:active { transform: scale(0.97); }
+
+/* ── Slide 1: People ── */
+.vis-people {
+  position: relative; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.vis-bubble {
+  position: absolute;
+  width: 34px; height: 34px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+.vis-avatars {
+  display: flex; align-items: flex-end; gap: 6px;
+}
+.av-circle {
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+/* ── Slide 2: Score ── */
+.vis-score-wrap { display: flex; flex-direction: column; gap: 8px; }
+
+.score-card {
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  border-radius: 14px; padding: 14px 16px; color: #fff;
+}
+.sc-label { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+.sc-info {
+  width: 15px; height: 15px; background: rgba(255,255,255,0.25);
+  border-radius: 50%; font-size: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sc-num { font-size: 34px; font-weight: 800; line-height: 1; }
+.sc-arrow { font-size: 22px; }
+.sc-week { font-size: 12px; opacity: 0.75; margin: 3px 0 10px; }
+.sc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 99px; padding: 4px 10px;
+  font-size: 11px; font-weight: 600;
+}
+.sc-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--neutral-100); border-radius: 10px; padding: 10px 14px;
+}
+.sc-row-icon { font-size: 16px; }
+.sc-row-label { flex: 1; font-size: 13px; font-weight: 600; color: #1A1A2E; }
+.sc-row-val { font-size: 13px; font-weight: 700; color: #1A1A2E; }
+.sc-row-max { font-size: 11px; color: var(--neutral-400); font-weight: 400; }
+
+/* ── Slide 3: Personalized ── */
+.vis-pers {
+  position: relative; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.pers-avatar {
+  width: 70px; height: 70px;
+  background: var(--purple-light);
+  border: 2px solid var(--primary-300);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 4px 16px rgba(129,0,209,0.15);
+  z-index: 1;
+}
+.pers-chip {
+  position: absolute;
+  display: flex; align-items: center; gap: 6px;
+  background: #fff;
+  border-radius: 40px;
+  padding: 6px 12px 6px 8px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+.pc-title { font-size: 11px; font-weight: 700; color: #1A1A2E; line-height: 1.2; }
+.pc-sub { font-size: 10px; color: var(--neutral-400); line-height: 1.2; }
+
+/* ── Slide 4: Rocket ── */
+.vis-rocket {
+  height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.rocket-emoji {
+  font-size: 88px;
+  animation: rocketFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(129,0,209,0.2));
+}
+@keyframes rocketFloat {
+  0%,100%{transform:translateY(0) rotate(-10deg)}
+  50%{transform:translateY(-12px) rotate(-10deg)}
+}
+
+/* ── Content items ── */
+.ob-items { display: flex; flex-direction: column; gap: 12px; }
+.ob-item { display: flex; align-items: flex-start; gap: 12px; }
+.ob-item-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.ob-item-title { font-size: 13px; font-weight: 700; color: #1A1A2E; }
+.ob-item-desc { font-size: 12px; color: var(--neutral-500); line-height: 1.4; margin-top: 1px; }
+
+.ob-score-tip {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--neutral-100); border-radius: 12px; padding: 12px 16px;
+  font-size: 13px; font-weight: 500; color: var(--neutral-600);
+}
+
+.ob-privacy {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--neutral-100); border-radius: 12px; padding: 12px 16px;
+}
+.ob-privacy-shield { font-size: 22px; }
+.ob-privacy p { font-size: 13px; color: var(--neutral-600); }
+
+.ob-actions { display: flex; flex-direction: column; gap: 8px; }
+.ob-action-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--neutral-100); border-radius: 12px; padding: 12px 16px;
+}
+.ob-action-icon { font-size: 20px; }
+.ob-action-label { font-size: 13px; font-weight: 600; color: #1A1A2E; }
