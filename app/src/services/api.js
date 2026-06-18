@@ -1,22 +1,16 @@
-/**
- * api.js — Central API client for LevelUp
- * All backend calls go through here.
- * Handles: base URL, auth headers, token refresh, errors.
- */
-
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
 
 // ─────────────────────────────────────────────
 // Token helpers (localStorage)
 // ─────────────────────────────────────────────
 export const TokenStore = {
-  getAccess:     () => localStorage.getItem('lu_access'),
-  getRefresh:    () => localStorage.getItem('lu_refresh'),
-  setTokens:     (access, refresh) => {
+  getAccess:  () => localStorage.getItem('lu_access'),
+  getRefresh: () => localStorage.getItem('lu_refresh'),
+  setTokens:  (access, refresh) => {
     localStorage.setItem('lu_access', access)
     if (refresh) localStorage.setItem('lu_refresh', refresh)
   },
-  clear:         () => {
+  clear: () => {
     localStorage.removeItem('lu_access')
     localStorage.removeItem('lu_refresh')
     localStorage.removeItem('lu_user')
@@ -24,9 +18,9 @@ export const TokenStore = {
 }
 
 export const UserStore = {
-  get:  () => { try { return JSON.parse(localStorage.getItem('lu_user')) } catch { return null } },
-  set:  (u) => localStorage.setItem('lu_user', JSON.stringify(u)),
-  clear:() => localStorage.removeItem('lu_user'),
+  get:   () => { try { return JSON.parse(localStorage.getItem('lu_user')) } catch { return null } },
+  set:   (u) => localStorage.setItem('lu_user', JSON.stringify(u)),
+  clear: () => localStorage.removeItem('lu_user'),
 }
 
 // ─────────────────────────────────────────────
@@ -96,9 +90,9 @@ async function tryRefresh() {
 export class ApiError extends Error {
   constructor(message, status, data = {}) {
     super(message)
-    this.name = 'ApiError'
+    this.name   = 'ApiError'
     this.status = status
-    this.data = data
+    this.data   = data
   }
 }
 
@@ -106,39 +100,39 @@ export class ApiError extends Error {
 // Auth API
 // ─────────────────────────────────────────────
 export const authApi = {
-  register: (body)           => request('/auth/register',            { method: 'POST', body }),
-  sendOtp:  (empId)          => request('/auth/send-otp',            { method: 'POST', body: { empId } }),
-  verifyOtp:(empId, otp, purpose) => request('/auth/verify-otp',    { method: 'POST', body: { empId, otp, purpose } }),
-  logout:   ()               => request('/auth/logout',              { method: 'POST' }),
-  completeOnboarding: ()     => request('/auth/complete-onboarding', { method: 'POST' }),
+  register:           (body)              => request('/auth/register',            { method: 'POST', body }),
+  sendOtp:            (empId)             => request('/auth/send-otp',            { method: 'POST', body: { empId } }),
+  verifyOtp:          (empId, otp, purpose) => request('/auth/verify-otp',        { method: 'POST', body: { empId, otp, purpose } }),
+  logout:             ()                  => request('/auth/logout',              { method: 'POST' }),
+  completeOnboarding: ()                  => request('/auth/complete-onboarding', { method: 'POST' }),
 }
 
 // ─────────────────────────────────────────────
 // User API
 // ─────────────────────────────────────────────
 export const userApi = {
-  getMe:     ()      => request('/users/me'),
-  updateMe:  (body)  => request('/users/me',       { method: 'PUT', body }),
-  getStats:  ()      => request('/users/me/stats'),
+  getMe:    ()     => request('/users/me'),
+  updateMe: (body) => request('/users/me',       { method: 'PUT', body }),
+  getStats: ()     => request('/users/me/stats'),
 }
 
 // ─────────────────────────────────────────────
 // Wallet API
 // ─────────────────────────────────────────────
 export const walletApi = {
-  getBalance:     ()     => request('/wallet/balance'),
-  getTransactions:(page) => request(`/wallet/transactions?page=${page || 1}`),
+  getBalance:     ()       => request('/wallet/balance'),
+  getTransactions:(page)   => request(`/wallet/transactions?page=${page || 1}`),
   createOrder:    (amount) => request('/wallet/razorpay/order',  { method: 'POST', body: { amount } }),
   verifyPayment:  (body)   => request('/wallet/razorpay/verify', { method: 'POST', body }),
-  withdraw:       (body)   => request('/wallet/withdraw',         { method: 'POST', body }),
-  applyLoan:      (body)   => request('/wallet/apply-loan',       { method: 'POST', body }),
+  withdraw:       (body)   => request('/wallet/withdraw',        { method: 'POST', body }),
+  applyLoan:      (body)   => request('/wallet/apply-loan',      { method: 'POST', body }),
 }
 
 // ─────────────────────────────────────────────
 // Life Score API
 // ─────────────────────────────────────────────
 export const lifeScoreApi = {
-  get:        () => request('/life-score'),
+  get:        ()     => request('/life-score'),
   getHistory: (days) => request(`/life-score/history?days=${days || 30}`),
 }
 
@@ -146,10 +140,10 @@ export const lifeScoreApi = {
 // Tasks API
 // ─────────────────────────────────────────────
 export const tasksApi = {
-  getAll:      (status) => request(`/tasks${status ? `?status=${status}` : ''}`),
-  getOne:      (id)     => request(`/tasks/${id}`),
-  complete:    (id, body) => request(`/tasks/${id}/complete`, { method: 'POST', body }),
-  create:      (body)     => request('/tasks', { method: 'POST', body }),
+  getAll:   (status)    => request(`/tasks${status ? `?status=${status}` : ''}`),
+  getOne:   (id)        => request(`/tasks/${id}`),
+  complete: (id, body)  => request(`/tasks/${id}/complete`, { method: 'POST', body }),
+  create:   (body)      => request('/tasks',                { method: 'POST', body }),
 }
 
 // ─────────────────────────────────────────────
@@ -165,8 +159,8 @@ export const insightsApi = {
 // Benefits API
 // ─────────────────────────────────────────────
 export const benefitsApi = {
-  getAll:            () => request('/benefits'),
-  getRecommendations:() => request('/benefits/recommendations'),
+  getAll:             () => request('/benefits'),
+  getRecommendations: () => request('/benefits/recommendations'),
 }
 
 // ─────────────────────────────────────────────
@@ -175,4 +169,29 @@ export const benefitsApi = {
 export const notificationApi = {
   getAll:  () => request('/notifications'),
   readAll: () => request('/notifications/read-all', { method: 'POST' }),
+}
+
+// ─────────────────────────────────────────────
+// Rewards API
+// ─────────────────────────────────────────────
+export const rewardsApi = {
+  /**
+   * Fetch leaderboard entries.
+   * @param {'life-score'|'this-month'|'all-time'} type
+   * @param {number} limit - max entries to return (default 20)
+   */
+  getLeaderboard: (type = 'life-score', limit = 20) =>
+    request(`/rewards/leaderboard?type=${type}&limit=${limit}`),
+
+  /**
+   * Fetch current user's reward points balance + earned badges.
+   */
+  getBadges: () => request('/rewards/badges'),
+
+  /**
+   * Redeem a subscription by its slug.
+   * @param {'spotify'|'zee5'|'youtube'|'swiggy'} subscriptionId
+   */
+  redeem: (subscriptionId) =>
+    request('/rewards/redeem', { method: 'POST', body: { subscriptionId } }),
 }

@@ -16,19 +16,17 @@ const taskRoutes       = require('./src/routes/task.routes')
 const insightsRoutes   = require('./src/routes/insights.routes')
 const benefitsRoutes   = require('./src/routes/benefits.routes')
 const notificationRoutes = require('./src/routes/notification.routes')
+const rewardsRoutes      = require('./src/routes/rewards.routes')
 
 const { errorHandler, notFound } = require('./src/middleware/errorHandler')
 
 const app = express()
 
-// ── Connect to MongoDB ──
 connectDB()
 
-// ── Security middleware ──
 app.use(helmet())
 app.use(cors({
   origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, curl, Postman)
     if (!origin) return callback(null, true)
 
     const allowed = [
@@ -37,9 +35,7 @@ app.use(cors({
       'http://localhost:3000',
     ]
 
-    // Allow any VS Code devtunnels.ms forwarded origin
     const isDevTunnel = origin.endsWith('.devtunnels.ms')
-    // Allow any ngrok tunnel
     const isNgrok = origin.endsWith('.ngrok-free.app') || origin.endsWith('.ngrok.io')
 
     if (allowed.includes(origin) || isDevTunnel || isNgrok) {
@@ -53,14 +49,11 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }))
 
-// ── Request logging ──
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 
-// ── Body parsing ──
 app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true, limit: '10kb' }))
 
-// ── Health check ──
 app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -69,7 +62,6 @@ app.get('/health', (req, res) => {
   })
 })
 
-// ── API Routes ──
 app.use('/api/auth',       authRoutes)
 app.use('/api/users',      userRoutes)
 app.use('/api/wallet',     walletRoutes)
@@ -78,16 +70,13 @@ app.use('/api/tasks',      taskRoutes)
 app.use('/api/insights',   insightsRoutes)
 app.use('/api/benefits',   benefitsRoutes)
 app.use('/api/notifications', notificationRoutes)
+app.use('/api/rewards',      rewardsRoutes)
 
-// ── 404 handler ──
 app.use(notFound)
 
-// ── Global error handler (must be last) ──
 app.use(errorHandler)
 
-// ── Daily life score recalculation cron — runs at midnight IST ──
 cron.schedule('30 18 * * *', async () => {
-  // 18:30 UTC = midnight IST
   try {
     const User = require('./src/models/User.model')
     const { recalculateScore } = require('./src/controllers/lifeScore.controller')
@@ -103,7 +92,7 @@ cron.schedule('30 18 * * *', async () => {
 // ── Start server ──
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
-  logger.info(`🚀 LevelUp API running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`)
+  logger.info(` LevelUp API running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`)
 })
 
 module.exports = app

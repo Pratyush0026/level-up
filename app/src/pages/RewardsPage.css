@@ -1,0 +1,653 @@
+/* RewardsPage.css */
+
+/* ── Root layout ── */
+.rewards-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F6F6F9;
+}
+
+.rewards-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px 0;
+}
+
+/* ── Top bar ── */
+.rewards-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.rewards-heading {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1A1A2E;
+  line-height: 1.1;
+}
+
+.rewards-sub {
+  font-size: 13px;
+  color: var(--neutral-500);
+  margin-top: 2px;
+}
+
+.rewards-points-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+}
+
+.rewards-coin-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.rewards-points-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1A1A2E;
+}
+
+/* ── Reward balance card ── */
+.balance-card {
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  border-radius: 20px;
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(129, 0, 209, 0.28);
+}
+
+.balance-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 16px;
+}
+
+.balance-main-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.balance-wallet-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  /* drop-shadow so the 3-D wallet pops on the purple bg */
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+}
+
+.balance-pts-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.balance-pts {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  /* yellow/gold — matches the Figma exactly */
+  color: #F5C842;
+  letter-spacing: -1px;
+}
+
+.balance-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 2px;
+}
+
+.balance-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.balance-rupee {
+  font-weight: 700;
+  /* teal-green as in the Figma */
+  color: #3DD6A3;
+}
+
+.balance-dot {
+  font-size: 6px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.balance-updated {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+/* ── Leaderboard card ── */
+.lb-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lb-card-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.lb-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A1A2E;
+}
+
+.lb-card-sub {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: 2px;
+}
+
+/* Leaderboard rows */
+.lb-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--neutral-100);
+  transition: background 0.15s;
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-row--you {
+  background: #F5EEFF;
+}
+
+.lb-rank {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neutral-400);
+  width: 20px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.lb-medal {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.lb-avatar-wrap {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.lb-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lb-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--neutral-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neutral-500);
+}
+
+.lb-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lb-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A2E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-dept {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: 1px;
+}
+
+.lb-score {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-base);
+  flex-shrink: 0;
+}
+
+.lb-score--you {
+  color: var(--green);
+}
+
+/* "See full leaderboard" button */
+.lb-see-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.lb-see-all-btn:active {
+  opacity: 0.85;
+}
+
+.lb-trophy-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+
+/* ── Badge journey card ── */
+.badge-card {
+  background: #F8F9FA;
+  border: 1px solid #C6C7C8;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: none;
+}
+
+.badge-card-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #000000;
+}
+
+/* override shared view-all-btn for this card */
+.badge-card .view-all-btn {
+  font-size: 13px;
+  color: #8100D1;
+  line-height: 1;
+  font-weight:600;
+}
+
+/* Track row */
+.badge-track {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Each column: icon+connector on top, text below */
+.badge-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* icon + connector pill in a horizontal row */
+.badge-icon-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+/* badge image — exact Figma size with shadow */
+.badge-icon-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 66px;
+}
+
+.badge-icon {
+  width: 64px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(-1.17px 1.76px 4.4px rgba(26, 8, 43, 0.58))
+    drop-shadow(-4.69px 6.45px 7.91px rgba(26, 8, 43, 0.55));
+}
+
+/* white lock icon on locked badges */
+.badge-lock-overlay {
+  position: absolute;
+  bottom: -4px;
+  left: 55%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* connector pill — 33×6px, border-radius 100px, purple */
+.badge-connector {
+  display: flex;
+  width: 33px;
+  height: 6px;
+  border-radius: 100px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin: 0 0 0 4px;
+  align-self: center;
+}
+
+.badge-connector-half {
+  flex: 1;
+  background: #C6C7C8;
+}
+
+.badge-connector-half--active {
+  background: #8100D1;
+}
+
+/* label */
+.badge-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #000000;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* status */
+.badge-status {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.badge-status--earned {
+  color: #3DA16C;
+}
+
+.badge-status--locked {
+  color: #ADADAD;
+}
+
+/* ── Subscriptions card ── */
+.sub-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.sub-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sub-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A1A2E;
+}
+
+.sub-card-sub {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: 2px;
+}
+
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sub-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sub-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--neutral-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sub-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.sub-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sub-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.sub-duration {
+  font-size: 12px;
+  color: var(--neutral-500);
+  margin-top: 2px;
+}
+
+.sub-cta {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  min-width: 60px;
+  text-align: right;
+  transition: opacity 0.2s;
+}
+
+.sub-cta--disabled {
+  color: var(--neutral-300);
+  cursor: not-allowed;
+}
+
+/* ── Redeem feedback toast ── */
+.redeem-toast {
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.redeem-toast--success {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.redeem-toast--error {
+  background: #FFF0F0;
+  color: #E53E3E;
+}
+
+/* ── How it works card ── */
+.how-card {
+  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(129, 0, 209, 0.28);
+}
+
+.how-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.how-step-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.how-step-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.how-step-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.how-step-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+/* ── Shared utils ── */
+.view-all-btn {
+  background: none;
+  border: none;
+  color: var(--primary-base);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.rewards-loader {
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.rewards-empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--neutral-400);
+}
+
+/* spinner reuse (same pattern as rest of app) */
+.btn-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(129, 0, 209, 0.2);
+  border-top-color: var(--primary-base);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn-spinner--sm {
+  width: 14px;
+  height: 14px;
+  border-color: rgba(61, 161, 108, 0.25);
+  border-top-color: var(--green);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
