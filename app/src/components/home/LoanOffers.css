@@ -1,0 +1,24 @@
+.loan-offers {
+  margin-top: 24px;
+}
+
+.loan-offers__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.loan-offers__row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 20px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.loan-offers__row::-webkit-scrollbar {
+  display: none;
+}

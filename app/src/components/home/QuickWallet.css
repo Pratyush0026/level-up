@@ -1,0 +1,147 @@
+.quick-wallet {
+  margin-top: 20px;
+}
+
+.quick-wallet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.quick-wallet__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.quick-wallet__view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #4e50bb;
+}
+
+.quick-wallet__view-all img {
+  width: 13px;
+  height: 7px;
+}
+
+.quick-wallet__card {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1px solid #ededed;
+  padding: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.quick-wallet__icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #eeefff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-wallet__icon-wrap img {
+  width: 26px;
+  height: 26px;
+}
+
+.quick-wallet__stats {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.quick-wallet__saved {
+  width: 100%;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000000;
+  overflow-wrap: break-word;
+}
+
+.quick-wallet__saved-label {
+  font-weight: 400;
+  color: #676767;
+}
+
+.quick-wallet__bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.quick-wallet__change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #3da16c;
+}
+
+.quick-wallet__change img {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.quick-wallet__change-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-wallet__change.is-negative {
+  color: #e0546b;
+}
+
+.quick-wallet__change.is-negative img {
+  transform: rotate(180deg);
+}
+
+.quick-wallet__add-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 100px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+@media (max-width: 340px) {
+  .quick-wallet__add-btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

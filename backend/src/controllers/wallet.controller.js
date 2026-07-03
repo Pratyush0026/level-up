@@ -31,22 +31,43 @@ exports.getBalance = async (req, res, next) => {
     startOfMonth.setDate(1)
     startOfMonth.setHours(0, 0, 0, 0)
 
-    const [monthStats] = await Transaction.aggregate([
-      {
-        $match: {
-          user: req.user._id,
-          status: 'completed',
-          createdAt: { $gte: startOfMonth },
+    // Previous calendar month — powers the "vs last month" comparison
+    const startOfPrevMonth = new Date(startOfMonth)
+    startOfPrevMonth.setMonth(startOfPrevMonth.getMonth() - 1)
+
+    const [monthStats, prevMonthStats] = await Promise.all([
+      Transaction.aggregate([
+        {
+          $match: {
+            user: req.user._id,
+            status: 'completed',
+            createdAt: { $gte: startOfMonth },
+          },
         },
-      },
-      {
-        $group: {
-          _id: null,
-          saved:   { $sum: { $cond: [{ $in: ['$type', ['credit', 'cashback', 'reward']] }, '$amount', 0] } },
-          spent:   { $sum: { $cond: [{ $eq: ['$type', 'debit'] }, '$amount', 0] } },
-          txnCount:{ $sum: 1 },
+        {
+          $group: {
+            _id: null,
+            saved:   { $sum: { $cond: [{ $in: ['$type', ['credit', 'cashback', 'reward']] }, '$amount', 0] } },
+            spent:   { $sum: { $cond: [{ $eq: ['$type', 'debit'] }, '$amount', 0] } },
+            txnCount:{ $sum: 1 },
+          },
         },
-      },
+      ]),
+      Transaction.aggregate([
+        {
+          $match: {
+            user: req.user._id,
+            status: 'completed',
+            createdAt: { $gte: startOfPrevMonth, $lt: startOfMonth },
+          },
+        },
+        {
+          $group: {
+            _id: null,
+            saved: { $sum: { $cond: [{ $in: ['$type', ['credit', 'cashback', 'reward']] }, '$amount', 0] } },
+          },
+        },
+      ]),
     ])
 
     res.json({
@@ -56,9 +77,10 @@ exports.getBalance = async (req, res, next) => {
         totalSaved:  user.wallet.totalSaved,
         cashbackEarned: user.wallet.cashbackEarned,
         autoDeposit: user.wallet.autoDeposit,
-        monthSaved:  monthStats?.saved || 0,
-        monthSpent:  monthStats?.spent || 0,
-        txnCount:    monthStats?.txnCount || 0,
+        monthSaved:     monthStats[0]?.saved || 0,
+        monthSpent:     monthStats[0]?.spent || 0,
+        txnCount:       monthStats[0]?.txnCount || 0,
+        prevMonthSaved: prevMonthStats[0]?.saved || 0,
       },
     })
   } catch (err) { next(err) }
@@ -319,6 +341,44 @@ exports.applyLoan = async (req, res, next) => {
       message: `${type} approved! ₹${amount.toLocaleString('en-IN')} has been credited to your wallet.`,
       newBalance: user.wallet.balance,
     })
+  } catch (err) { next(err) }
+}
+
+// Loan catalog shown on the Home screen — replace with a real lending
+// partner/product table once that integration is ready.
+const LOAN_OFFERS = [
+  {
+    id: 'personal',
+    type: 'Personal loan',
+    maxAmount: '₹5,00,000',
+    highlights: ['Low interest rates', 'Quick approval'],
+  },
+  {
+    id: 'salary',
+    type: 'Salary advance',
+    maxAmount: '₹1,00,000',
+    highlights: ['Withdraw as per need', 'Zero paperwork'],
+  },
+  {
+    id: 'home',
+    type: 'Home loan',
+    maxAmount: '₹50,00,000',
+    highlights: ['Longer tenure', 'Lower EMIs'],
+  },
+  {
+    id: 'two-wheeler',
+    type: 'Two wheeler loan',
+    maxAmount: '₹2,00,000',
+    highlights: ['Fast disbursal', 'Minimal documents'],
+  },
+]
+
+// ─────────────────────────────────────────────
+// GET /api/wallet/loan-offers
+// ─────────────────────────────────────────────
+exports.getLoanOffers = async (req, res, next) => {
+  try {
+    res.json({ success: true, offers: LOAN_OFFERS })
   } catch (err) { next(err) }
 }
 

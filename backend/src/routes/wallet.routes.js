@@ -18,6 +18,7 @@ const withdrawRules = [
 ]
 
 router.get('/balance',              protect, walletController.getBalance)
+router.get('/loan-offers',          protect, walletController.getLoanOffers)
 router.get('/transactions',         protect, walletController.getTransactions)
 router.post('/razorpay/order',      protect, orderRules, validate, walletController.createOrder)
 router.post('/razorpay/verify',     protect, walletController.verifyPayment)

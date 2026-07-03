@@ -1,0 +1,52 @@
+.energy-tip {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--gradient-hero);
+  margin-bottom: 15px;
+}
+
+.energy-tip__body {
+  position: relative;
+  z-index: 1;
+  max-width: 72%;
+}
+
+.energy-tip__quote-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.6;
+}
+
+.energy-tip__label {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.energy-tip__text {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-top: 6px;
+}
+
+.energy-tip__illustration {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 120px;
+  height: auto;
+  transform: translateY(-50%) rotate(18deg);
+  pointer-events: none;
+}

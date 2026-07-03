@@ -10,6 +10,7 @@ import ProgressPage from "./pages/ProgressPage";
 import WalletPage from "./pages/WalletPage";
 import HiddenMoneyPage from "./pages/HiddenMoneyPage";
 import BenefitsPlusPage from "./pages/BenefitsPlusPage";
+import PersonalizedBenefitsPage from "./pages/PersonalizedBenefitsPage";
 import EnergyIndexPage from "./pages/EnergyIndexPage";
 import WorkLifePage from "./pages/WorkLifePage";
 import NotificationsPage from "./pages/NotificationsPage";
@@ -95,6 +96,14 @@ function AppRoutes() {
           element={
             <Guard>
               <BenefitsPlusPage />
+            </Guard>
+          }
+        />
+        <Route
+          path="/personalized-benefits"
+          element={
+            <Guard>
+              <PersonalizedBenefitsPage />
             </Guard>
           }
         />

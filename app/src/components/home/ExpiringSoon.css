@@ -1,0 +1,61 @@
+.expiring-soon {
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffeef0 0%, #fff7f2 100%);
+  border: 1px solid #ffd9de;
+  padding: 16px;
+}
+
+.expiring-soon__body {
+  max-width: 68%;
+}
+
+.expiring-soon__heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #e0546b;
+}
+
+.expiring-soon__heading img {
+  width: 18px;
+  height: 18px;
+}
+
+.expiring-soon__desc {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1a1a2e;
+  margin-top: 8px;
+}
+
+.expiring-soon__view-all {
+  margin-top: 12px;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 100px;
+  border: 1px solid #e0546b;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #e0546b;
+}
+
+.expiring-soon__gift {
+  position: absolute;
+  right: -6px;
+  bottom: -1px;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  pointer-events: none;
+}

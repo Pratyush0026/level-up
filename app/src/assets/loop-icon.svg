@@ -1,18 +1,18 @@
 <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g filter="url(#filter0_d_51_423)">
-<rect x="15" y="11" width="40" height="40" rx="8" fill="#8100D1" fill-opacity="0.15" shape-rendering="crispEdges"/>
+<g filter="url(#filter0_d_542_4234)">
+<rect x="15" y="11" width="40" height="40" rx="8" fill="white" fill-opacity="0.15" shape-rendering="crispEdges"/>
 <path d="M47.1336 31.8842C46.8899 32.1279 46.5699 32.251 46.25 32.251C45.9301 32.251 45.6102 32.1291 45.3664 31.8842L44.9996 31.5173V34.7504C44.9996 38.1968 42.1953 41 38.75 41H31.25C29.7266 41 28.2582 40.4445 27.1157 39.4379C26.5977 38.9809 26.5485 38.1922 27.0056 37.6742C27.4626 37.1551 28.2524 37.1059 28.7704 37.5629C29.4548 38.1676 30.3361 38.5004 31.2501 38.5004H38.7501C40.8184 38.5004 42.5001 36.8188 42.5001 34.7504V31.5185L42.1333 31.8854C41.6446 32.374 40.8536 32.374 40.3661 31.8854C39.8774 31.3967 39.8774 30.6057 40.3661 30.1182L42.8657 27.6186C43.3544 27.1299 44.1454 27.1299 44.6329 27.6186L47.1325 30.1182C47.6223 30.6057 47.6223 31.3955 47.1336 31.8842ZM29.634 31.8842C30.1227 31.3955 30.1227 30.6045 29.634 30.117C29.1453 29.6283 28.3543 29.6283 27.8668 30.117L27.5 30.4826V27.2507C27.5 25.1824 29.1817 23.5008 31.25 23.5008H38.75C39.6641 23.5008 40.5453 23.8336 41.2297 24.4371C41.7477 24.8953 42.5375 24.8461 42.9945 24.3281C43.4516 23.8101 43.4024 23.0203 42.8844 22.5633C41.743 21.5554 40.2746 21 38.7501 21H31.2501C27.8037 21 25.0005 23.8043 25.0005 27.2496V30.4815L24.6337 30.1146C24.145 29.626 23.354 29.626 22.8665 30.1146C22.3778 30.6033 22.3778 31.3943 22.8665 31.8818L25.3661 34.3814C25.6099 34.6252 25.9298 34.7482 26.2497 34.7482C26.5696 34.7482 26.8895 34.6263 27.1333 34.3814L29.634 31.8842Z" fill="white"/>
 </g>
 <defs>
-<filter id="filter0_d_51_423" x="0" y="0" width="70" height="70" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_542_4234" x="0" y="0" width="70" height="70" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dy="4"/>
 <feGaussianBlur stdDeviation="7.5"/>
 <feComposite in2="hardAlpha" operator="out"/>
 <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_51_423"/>
-<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_51_423" result="BackgroundImageFix"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_542_4234"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_542_4234" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 </filter>
 </defs>

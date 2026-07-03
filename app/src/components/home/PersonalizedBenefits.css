@@ -1,0 +1,133 @@
+.pb-card {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  background: linear-gradient(114.62deg, #ffffff 0.78%, #edefed 50.39%, #ffffff 100%);
+  padding: 16px;
+  margin-top: 20px;
+  overflow: visible;
+}
+
+.pb-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pb-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pb-card__ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  height: 22px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: #eeefff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  color: #4e50bb;
+}
+
+.pb-card__ai-badge img {
+  width: 9.5px;
+  height: 12px;
+}
+
+.pb-card__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.pb-card__subtitle {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 140%;
+  color: #5e6977;
+}
+
+.pb-card__view-all {
+  flex-shrink: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+.pb-card__view-all img {
+  width: 13px;
+  height: 11px;
+}
+
+.pb-card__content {
+  position: relative;
+  margin-top: 20px;
+  min-height: 168px;
+}
+
+.pb-card__robot {
+  position: absolute;
+  z-index: 1;
+  width: 154px;
+  height: 168px;
+  left: -15px;
+  bottom: -10px;
+  animation: pb-robot-float 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pb-robot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.pb-card__offers {
+  position: relative;
+  z-index: 2;
+  margin-left: 130px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 20px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pb-card__offers::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep offer cards at a fixed, compact width in this horizontal carousel —
+   the same OfferCard fills its grid cell on the full Personalized Benefits page. */
+.pb-card__offers .offer-card {
+  width: 131px;
+  flex-shrink: 0;
+}
+
+.pb-card__offers .offer-card__logo,
+.pb-card__offers .offer-card__cta {
+  max-width: 107px;
+}

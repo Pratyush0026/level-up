@@ -1,0 +1,68 @@
+.month-wrapped {
+  margin-top: 20px;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background-color: #5d5fce;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.month-wrapped__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 5px;
+  filter: brightness(0) invert(1);
+}
+
+.month-wrapped__row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.month-wrapped__body {
+  min-width: 0;
+}
+
+.month-wrapped__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-wrapped__sub {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #ffffff;
+  opacity: 0.8;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-wrapped__cta {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 100px;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #4e50bb;
+}

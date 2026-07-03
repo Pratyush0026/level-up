@@ -1,0 +1,60 @@
+.coupons {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid #e6e6e6;
+  background: #f8f8f8;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.coupons__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coupons__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  color: #000000;
+}
+
+.coupons__view-all {
+  flex-shrink: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+.coupons__view-all img {
+  width: 13px;
+  height: 7px;
+}
+
+.coupons__row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 24px;
+  padding: 4px 4px 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.coupons__row::-webkit-scrollbar {
+  display: none;
+}

@@ -121,6 +121,7 @@ export const userApi = {
 // ─────────────────────────────────────────────
 export const walletApi = {
   getBalance:     ()       => request('/wallet/balance'),
+  getLoanOffers:  ()       => request('/wallet/loan-offers'),
   getTransactions:(page)   => request(`/wallet/transactions?page=${page || 1}`),
   createOrder:    (amount) => request('/wallet/razorpay/order',  { method: 'POST', body: { amount } }),
   verifyPayment:  (body)   => request('/wallet/razorpay/verify', { method: 'POST', body }),
@@ -161,6 +162,8 @@ export const insightsApi = {
 export const benefitsApi = {
   getAll:             () => request('/benefits'),
   getRecommendations: () => request('/benefits/recommendations'),
+  getOffers:          () => request('/benefits/offers'),
+  getCoupons:         () => request('/benefits/coupons'),
 }
 
 // ─────────────────────────────────────────────
