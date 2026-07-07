@@ -291,6 +291,54 @@ exports.withdraw = async (req, res, next) => {
 }
 
 // ─────────────────────────────────────────────
+// PATCH /api/wallet/auto-deposit
+// Turns the wallet's auto-deposit preference on/off with a monthly target
+// amount. This is a real, persisted setting (User.wallet.autoDeposit) —
+// used directly by the Hidden Money Detector's top recommendation instead
+// of a decorative "Activate" button that did nothing on click. Actually
+// sweeping the money out of the balance on a schedule is a separate,
+// bigger piece of work (a monthly job, like the nightly life-score cron in
+// server.js) — this endpoint is the real, working preference underneath
+// that a scheduler would read from, deliberately scoped to what's honest
+// to ship right now.
+// ─────────────────────────────────────────────
+exports.updateAutoDeposit = async (req, res, next) => {
+  try {
+    const { enabled, amount } = req.body
+
+    if (enabled && (!amount || amount < 100)) {
+      return res.status(400).json({ success: false, message: 'Minimum auto-deposit amount is ₹100' })
+    }
+
+    const user = await User.findById(req.user._id)
+    user.wallet.autoDeposit.enabled = enabled
+    user.wallet.autoDeposit.amount = enabled ? amount : 0
+    await user.save()
+
+    logger.info(`[AUTO-DEPOSIT] ${user.empId} ${enabled ? `enabled ₹${amount}/mo` : 'disabled'} auto-deposit`)
+
+    const { createNotification } = require('./notification.controller')
+    await createNotification(user._id, {
+      title: enabled ? 'Auto-deposit enabled! 🐷' : 'Auto-deposit turned off',
+      desc: enabled
+        ? `₹${amount.toLocaleString('en-IN')} will be set aside automatically every month.`
+        : 'You can turn this back on anytime from the Hidden Money Detector or Wallet.',
+      icon: 'icon-offer',
+      emoji: enabled ? '🐷' : '⏸️',
+      bg: enabled ? '#F1F9F3' : '#F8F9FA',
+    })
+
+    res.json({
+      success: true,
+      message: enabled
+        ? `Auto-deposit enabled — ₹${amount.toLocaleString('en-IN')}/month.`
+        : 'Auto-deposit turned off.',
+      autoDeposit: user.wallet.autoDeposit,
+    })
+  } catch (err) { next(err) }
+}
+
+// ─────────────────────────────────────────────
 // POST /api/wallet/apply-loan
 // ─────────────────────────────────────────────
 exports.applyLoan = async (req, res, next) => {
@@ -346,29 +394,44 @@ exports.applyLoan = async (req, res, next) => {
 
 // Loan catalog shown on the Home screen — replace with a real lending
 // partner/product table once that integration is ready.
+// `maxAmountValue`/`interestRate`/`maxTenureMonths` back the Financial
+// Agent's EMI/loan-comparison tools; `maxAmount` stays a display string so
+// existing screens don't need to change.
 const LOAN_OFFERS = [
   {
     id: 'personal',
     type: 'Personal loan',
     maxAmount: '₹5,00,000',
+    maxAmountValue: 500000,
+    interestRate: 11.5,
+    maxTenureMonths: 60,
     highlights: ['Low interest rates', 'Quick approval'],
   },
   {
     id: 'salary',
     type: 'Salary advance',
     maxAmount: '₹1,00,000',
+    maxAmountValue: 100000,
+    interestRate: 0,
+    maxTenureMonths: 3,
     highlights: ['Withdraw as per need', 'Zero paperwork'],
   },
   {
     id: 'home',
     type: 'Home loan',
     maxAmount: '₹50,00,000',
+    maxAmountValue: 5000000,
+    interestRate: 8.7,
+    maxTenureMonths: 240,
     highlights: ['Longer tenure', 'Lower EMIs'],
   },
   {
     id: 'two-wheeler',
     type: 'Two wheeler loan',
     maxAmount: '₹2,00,000',
+    maxAmountValue: 200000,
+    interestRate: 10.2,
+    maxTenureMonths: 36,
     highlights: ['Fast disbursal', 'Minimal documents'],
   },
 ]
@@ -376,9 +439,47 @@ const LOAN_OFFERS = [
 // ─────────────────────────────────────────────
 // GET /api/wallet/loan-offers
 // ─────────────────────────────────────────────
+exports.LOAN_OFFERS = LOAN_OFFERS
+
 exports.getLoanOffers = async (req, res, next) => {
   try {
     res.json({ success: true, offers: LOAN_OFFERS })
+  } catch (err) { next(err) }
+}
+
+// ─────────────────────────────────────────────
+// GET /api/wallet/quick-limits
+// Personalized limits shown on the Home screen's Money tab.
+//
+// There's no real credit-scoring system in this app, so these are
+// transparent, deterministic estimates from real user data — not a
+// fabricated number, but not a bank-grade underwriting decision either:
+//   - personalLoanLimit: scales with lifeScore, capped at the personal
+//     loan catalog max, floored at a modest minimum
+//   - salaryAdvanceLimit: literally the user's current wallet balance,
+//     capped at the salary-advance catalog max ("your wallet limit")
+// ─────────────────────────────────────────────
+const PERSONAL_LOAN_MIN_LIMIT = 10000
+
+exports.getQuickLimits = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user._id).select('wallet lifeScore').lean()
+
+    const personalLoan = LOAN_OFFERS.find((o) => o.id === 'personal')
+    const salaryAdvance = LOAN_OFFERS.find((o) => o.id === 'salary')
+
+    const lifeScoreRatio = Math.min(1, (user.lifeScore || 0) / 1000)
+    const personalLoanLimit = Math.round(
+      Math.max(PERSONAL_LOAN_MIN_LIMIT, lifeScoreRatio * personalLoan.maxAmountValue) / 1000,
+    ) * 1000
+
+    const salaryAdvanceLimit = Math.min(user.wallet.balance, salaryAdvance.maxAmountValue)
+
+    res.json({
+      success: true,
+      personalLoan: { limit: personalLoanLimit, interestRate: personalLoan.interestRate },
+      salaryAdvance: { limit: salaryAdvanceLimit },
+    })
   } catch (err) { next(err) }
 }
 

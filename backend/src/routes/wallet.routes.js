@@ -17,12 +17,19 @@ const withdrawRules = [
   body('accountHolderName').notEmpty().trim().withMessage('Account holder name required'),
 ]
 
+const autoDepositRules = [
+  body('enabled').isBoolean().withMessage('enabled must be true or false'),
+  body('amount').optional({ values: 'falsy' }).isFloat({ min: 100 }).withMessage('Minimum auto-deposit amount is ₹100'),
+]
+
 router.get('/balance',              protect, walletController.getBalance)
 router.get('/loan-offers',          protect, walletController.getLoanOffers)
+router.get('/quick-limits',         protect, walletController.getQuickLimits)
 router.get('/transactions',         protect, walletController.getTransactions)
 router.post('/razorpay/order',      protect, orderRules, validate, walletController.createOrder)
 router.post('/razorpay/verify',     protect, walletController.verifyPayment)
 router.post('/withdraw',            protect, withdrawRules, validate, walletController.withdraw)
 router.post('/apply-loan',          protect, walletController.applyLoan)
+router.patch('/auto-deposit',       protect, autoDepositRules, validate, walletController.updateAutoDeposit)
 
 module.exports = router

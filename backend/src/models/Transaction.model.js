@@ -50,7 +50,7 @@ const transactionSchema = new mongoose.Schema({
   category: {
     type: String,
     enum: ['wallet_topup', 'coupon', 'loan_repayment', 'salary_advance',
-           'cashback', 'withdrawal', 'reward_redemption', 'other'],
+           'cashback', 'withdrawal', 'reward_redemption', 'store_purchase', 'other'],
     default: 'other',
   },
 

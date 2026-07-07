@@ -12,9 +12,19 @@ const updateRules = [
   body('gender').optional().isIn(['male', 'female', 'other', 'prefer_not_to_say']).withMessage('Invalid gender'),
 ]
 
-router.get('/me',        protect, userController.getMe)
-router.put('/me',        protect, updateRules, validate, userController.updateMe)
-router.get('/me/stats',  protect, userController.getMyStats)
+const preferencesRules = [
+  body('categories').optional().isArray().withMessage('categories must be an array'),
+  body('categories.*').isString(),
+  body('financialGoal')
+    .optional({ nullable: true })
+    .isIn(['save_more', 'pay_off_loans', 'grow_investments', 'exploring'])
+    .withMessage('Invalid financialGoal'),
+]
+
+router.get('/me',          protect, userController.getMe)
+router.put('/me',          protect, updateRules, validate, userController.updateMe)
+router.patch('/preferences', protect, preferencesRules, validate, userController.updatePreferences)
+router.get('/me/stats',    protect, userController.getMyStats)
 
 // Admin routes
 router.get('/',          protect, adminOnly, userController.getAllUsers)

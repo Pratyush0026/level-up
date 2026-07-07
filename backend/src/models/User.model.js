@@ -120,11 +120,41 @@ const userSchema = new mongoose.Schema({
     default: () => ({}),
   },
 
+  // Financial Agent context — optional, user-supplied. Left null until the
+  // user shares it; the agent must never guess these, only ask or say
+  // it doesn't know (see financialAgent guardrails).
+  monthlyIncome: { type: Number, default: null, min: 0 },
+  monthlyBudget: { type: Number, default: null, min: 0 },
+
+  // Gold journey — real holdings, defaulting to zero since there's no
+  // buy-gold flow yet. Current value is computed live from market rates,
+  // never stored, so it can't go stale.
+  goldHoldingsGrams: { type: Number, default: 0, min: 0 },
+  goldInvestedAmount: { type: Number, default: 0, min: 0 },
+
   // Onboarding
   onboardingCompleted: { type: Boolean, default: false },
+
+  // Set once the user has picked their benefit categories + financial goal
+  // (either during onboarding, or via the standalone /preferences flow for
+  // accounts that existed before this feature shipped). Drives both which
+  // welcome bottom-sheet Home shows and how benefits.controller personalizes
+  // offers/coupons.
+  preferencesCompleted: { type: Boolean, default: false },
   preferences: {
     notifications: { type: Boolean, default: true },
     theme: { type: String, default: 'light' },
+    // Benefit categories the user selected on the "Let's personalize your
+    // experience" screen, e.g. ['fitness', 'food']. See CATEGORY_OPTIONS in
+    // benefits.controller.js for the full taxonomy.
+    categories: { type: [String], default: [] },
+    // What the user is optimizing for financially — read by the Financial
+    // Agent to tailor its tone/suggestions, see contextBuilder.js.
+    financialGoal: {
+      type: String,
+      enum: ['save_more', 'pay_off_loans', 'grow_investments', 'exploring', null],
+      default: null,
+    },
   },
 }, {
   timestamps: true, // adds createdAt, updatedAt automatically

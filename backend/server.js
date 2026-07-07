@@ -17,12 +17,28 @@ const insightsRoutes   = require('./src/routes/insights.routes')
 const benefitsRoutes   = require('./src/routes/benefits.routes')
 const notificationRoutes = require('./src/routes/notification.routes')
 const rewardsRoutes      = require('./src/routes/rewards.routes')
+const financialAgentRoutes = require('./src/routes/financialAgent.routes')
+const metalPricesRoutes = require('./src/routes/metalPrices.routes')
+const wellnessRoutes = require('./src/routes/wellness.routes')
+const healthBenefitsRoutes = require('./src/routes/healthBenefits.routes')
+const storeRoutes = require('./src/routes/store.routes')
 
 const { errorHandler, notFound } = require('./src/middleware/errorHandler')
 
 const app = express()
 
 connectDB()
+
+// Last-resort safety net: without these, ANY unhandled rejection or thrown
+// error outside a request's try/catch (e.g. a write to a socket the client
+// already closed) crashes the entire process, taking down every other
+// in-flight request too — not just the one that misbehaved.
+process.on('unhandledRejection', (reason) => {
+  logger.error(`[UNHANDLED REJECTION] ${reason instanceof Error ? reason.stack : reason}`)
+})
+process.on('uncaughtException', (err) => {
+  logger.error(`[UNCAUGHT EXCEPTION] ${err.stack}`)
+})
 
 app.use(helmet())
 app.use(cors({
@@ -71,6 +87,11 @@ app.use('/api/insights',   insightsRoutes)
 app.use('/api/benefits',   benefitsRoutes)
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/rewards',      rewardsRoutes)
+app.use('/api/financial-agent', financialAgentRoutes)
+app.use('/api/metal-prices', metalPricesRoutes)
+app.use('/api/wellness',    wellnessRoutes)
+app.use('/api/health-benefits', healthBenefitsRoutes)
+app.use('/api/store',      storeRoutes)
 
 app.use(notFound)
 

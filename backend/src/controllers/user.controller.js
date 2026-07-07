@@ -40,6 +40,7 @@ exports.getMe = async (req, res, next) => {
           autoDeposit: user.wallet.autoDeposit,
         },
         preferences:  user.preferences,
+        preferencesCompleted: user.preferencesCompleted,
         lastLoginAt:  user.lastLoginAt,
         createdAt:    user.createdAt,
       },
@@ -75,6 +76,41 @@ exports.updateMe = async (req, res, next) => {
         gender: user.gender,
         email: user.email,
         age: user.age
+      },
+    })
+  } catch (err) { next(err) }
+}
+
+// ─────────────────────────────────────────────
+// PATCH /api/users/preferences
+// Saves the categories + financial goal picked on the "Let's personalize
+// your experience" screen — reached either from onboarding (new users) or
+// the standalone /preferences flow (existing users who haven't set this
+// yet). Distinct from updateMe/preferences.notifications|theme above so it
+// can set preferencesCompleted without a caller needing to resend the
+// user's notification/theme settings just to update categories.
+// ─────────────────────────────────────────────
+exports.updatePreferences = async (req, res, next) => {
+  try {
+    const { categories, financialGoal } = req.body
+
+    const update = { preferencesCompleted: true }
+    if (categories !== undefined) update['preferences.categories'] = categories
+    if (financialGoal !== undefined) update['preferences.financialGoal'] = financialGoal
+
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $set: update },
+      { new: true, runValidators: true }
+    )
+    if (!user) return res.status(404).json({ success: false, message: 'User not found' })
+
+    res.json({
+      success: true,
+      message: 'Preferences saved',
+      user: {
+        preferences: user.preferences,
+        preferencesCompleted: user.preferencesCompleted,
       },
     })
   } catch (err) { next(err) }

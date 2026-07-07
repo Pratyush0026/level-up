@@ -13,7 +13,9 @@ const aiLimiter = rateLimit({
 })
 
 router.get('/monthly',      protect, aiLimiter, insightsController.getMonthlyInsight)
-router.get('/hidden-money', protect, aiLimiter, insightsController.getHiddenMoney)
+// Not AI-generated (see insights.controller.js's getHiddenMoney) — real
+// DB reads only, so it doesn't need the same expensive-API rate limit.
+router.get('/hidden-money', protect, insightsController.getHiddenMoney)
 router.get('/future-you',   protect, aiLimiter, insightsController.getFutureYou)
 
 module.exports = router

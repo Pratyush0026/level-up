@@ -4,6 +4,9 @@ const Task = require('../models/Task.model')
 const Transaction = require('../models/Transaction.model')
 const LifeScoreHistory = require('../models/LifeScoreHistory.model')
 const logger = require('../config/logger')
+const { getUpcomingBills, getSubscriptions } = require('../services/financialAgent/tools')
+const { COUPON_CATALOG, EXPIRING_WITHIN_DAYS } = require('./benefits.controller')
+const { LOAN_OFFERS } = require('./wallet.controller')
 
 // Lazy-initialize OpenAI so it only loads after dotenv is ready
 let _openai = null
@@ -128,91 +131,162 @@ Rules:
 
 // ─────────────────────────────────────────────
 // GET /api/insights/hidden-money
-// Detects unused savings opportunities
+// Detects real money leaks/opportunities — deliberately NOT an LLM prompt.
+// An earlier version asked GPT to "invent a realistic, non-zero amount"
+// per item, which produced numbers with no connection to the user's
+// actual data (and a hardcoded ₹3,200/mo fallback whenever the AI call
+// failed). This rebuilds it the same way wellness.controller.js's
+// recommendation engine already works in this codebase: real signal ->
+// gated candidate -> priority number -> evergreen fallbacks -> sort/slice.
+//
+// Reuses the Financial Agent's own tools (getUpcomingBills,
+// getSubscriptions) instead of re-deriving the same detection logic here —
+// one real engine backing both the chat assistant and this page.
 // ─────────────────────────────────────────────
-exports.getHiddenMoney = async (req, res, next) => {
-  try {
-    const user = await User.findById(req.user._id).lean()
-    const transactions = await Transaction.find({ user: req.user._id, status: 'completed' })
-      .sort({ createdAt: -1 }).limit(50).lean()
+async function buildHiddenMoneyCandidates(userId) {
+  const [user, upcomingBills, subscriptions] = await Promise.all([
+    User.findById(userId).select('wallet monthlyIncome').lean(),
+    getUpcomingBills(userId).catch(() => ({ insufficientData: true })),
+    getSubscriptions(userId).catch(() => ({ insufficientData: true })),
+  ])
 
-    const prompt = `You are a financial wellness AI for LevelUp employee benefits app.
+  const expiringCoupons = COUPON_CATALOG.filter((c) => c.expiresInDays <= EXPIRING_WITHIN_DAYS)
+  const candidates = []
 
-Analyze this employee's financial data and identify unused money-saving opportunities.
-Return JSON with: totalFound (number in ₹), items (array of objects with: title, amount, description, action, category).
-Max 4 items. Be specific and actionable.
-
-Data:
-- Wallet balance: ₹${user.wallet.balance}
-- Total saved: ₹${user.wallet.totalSaved}
-- Cashback earned: ₹${user.wallet.cashbackEarned}
-- Recent transactions: ${transactions.length} transactions
-- Life score: ${user.lifeScore}
-- Benefits used: wallet topup, ${user.wallet.cashbackEarned > 0 ? 'cashback' : 'no cashback yet'}
-
-Rules:
-1. If the user has a new profile, zero balance, or no transaction history, do NOT return an empty list. Instead, identify foundational financial wellness setup actions (e.g. setting up auto-deposit, starting to save, activating cashback) to help them get started.
-2. Ensure every recommended item has a non-zero, realistic potential monthly savings amount (greater than 0) so the user is motivated to act.
-
-Respond ONLY with valid JSON, no markdown`
-
-    const completion = await getOpenAI().chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.6,
-      max_tokens: 400,
-      response_format: { type: 'json_object' },
-    })
-
-    let result = JSON.parse(completion.choices[0].message.content)
-
-    // Fallback if the model returns empty items list for empty/new profiles
-    if (!result.items || result.items.length === 0) {
-      result = {
-        totalFound: 450,
-        items: [
-          {
-            title: "Cashback Opportunity",
-            amount: 150,
-            description: "You have not utilized any cashback offers available through the app. Start using your wallet for purchases to earn cashback.",
-            action: "Explore cashback offers in the app and make a purchase to start earning.",
-            category: "cashback"
-          },
-          {
-            title: "Savings Account Interest",
-            amount: 100,
-            description: "Start saving with a high-interest savings account to earn interest and grow your money over time.",
-            action: "Research high-interest savings accounts and transfer your savings.",
-            category: "savings"
-          },
-          {
-            title: "Budgeting Tools",
-            amount: 200,
-            description: "Utilize budgeting tools in the app to track spending and identify unnecessary expenses, potentially saving more.",
-            action: "Set a monthly budget in the app to monitor and manage your spending.",
-            category: "budgeting"
-          }
-        ]
-      }
-    }
-
-    res.json({ success: true, ...result, generatedAt: new Date().toISOString() })
-  } catch (err) {
-    logger.error(`[INSIGHTS] Hidden money error: ${err.message}`)
-
-    // Graceful fallback
-    res.json({
-      success: true,
-      totalFound: 3200,
-      items: [
-        { title: 'Unused coupons expiring', amount: 1200, description: '3 coupons expire this week', action: 'Use coupons now', category: 'coupons' },
-        { title: 'Cashback not activated', amount: 800, description: 'Enable cashback on grocery spends', action: 'Activate cashback', category: 'cashback' },
-        { title: 'Salary advance available', amount: 1200, description: 'Zero-fee advance up to ₹50,000', action: 'Check eligibility', category: 'advance' },
-      ],
-      generatedAt: new Date().toISOString(),
-      isFallback: true,
+  // Auto-deposit is off — the one candidate with a real, working action
+  // behind it (PATCH /api/wallet/auto-deposit). Suggested amount is 10%
+  // of monthly income when known, real math off a real number; otherwise
+  // a modest, clearly-labeled starting amount rather than a guess.
+  if (!user.wallet.autoDeposit.enabled) {
+    const suggestedAmount = user.monthlyIncome
+      ? Math.max(100, Math.round((user.monthlyIncome * 0.1) / 100) * 100)
+      : 500
+    candidates.push({
+      id: 'auto_deposit_off',
+      category: 'auto_deposit',
+      title: 'Auto-deposit is off',
+      amount: suggestedAmount,
+      kind: 'monthly_leak',
+      description: user.monthlyIncome
+        ? `You haven't set up automatic saving. At 10% of your monthly income, that's ₹${suggestedAmount.toLocaleString('en-IN')} you could be setting aside every month without thinking about it.`
+        : `You haven't set up automatic saving. Starting with ₹${suggestedAmount.toLocaleString('en-IN')}/month builds a habit — you can change the amount anytime from Wallet.`,
+      action: `Enable ₹${suggestedAmount.toLocaleString('en-IN')}/mo Auto-Deposit`,
+      actionType: 'auto_deposit_toggle',
+      priority: 90,
     })
   }
+
+  // A real recurring charge, detected the same way the Financial Agent
+  // detects it: 2+ same-description debits, 25-35 days apart, amount
+  // stable within 10%.
+  if (!upcomingBills.insufficientData && upcomingBills.upcomingBills?.length) {
+    const biggest = [...upcomingBills.upcomingBills].sort((a, b) => b.expectedAmount - a.expectedAmount)[0]
+    candidates.push({
+      id: 'recurring_charge',
+      category: 'recurring',
+      title: `Recurring charge: ${biggest.description}`,
+      amount: biggest.expectedAmount,
+      kind: 'monthly_leak',
+      description: `You've been charged ₹${biggest.expectedAmount.toLocaleString('en-IN')} roughly every month for "${biggest.description}" (seen ${biggest.basedOnOccurrences}x). If you're not actively using this, cancelling it saves ₹${(biggest.expectedAmount * 12).toLocaleString('en-IN')}/year.`,
+      action: 'Review in Wallet',
+      actionType: 'navigate',
+      route: '/wallet',
+      priority: 80,
+    })
+  }
+
+  // A subscription redeemed more than once — real signal from Redemption
+  // history. Value is in points (what it actually cost), not a fabricated
+  // ₹ figure, since this app has no real points-to-₹ exchange in use.
+  const duplicateSub = subscriptions.subscriptions?.find((s) => s.isDuplicate)
+  if (duplicateSub) {
+    candidates.push({
+      id: 'duplicate_subscription',
+      category: 'subscription',
+      title: `${duplicateSub.name} redeemed ${duplicateSub.redemptionCount}x`,
+      amount: null,
+      kind: 'informational',
+      description: `You've redeemed ${duplicateSub.name} ${duplicateSub.redemptionCount} times for ${duplicateSub.totalPointsSpent} points total. Check whether you already have an active one before redeeming again.`,
+      action: 'Manage Subscriptions',
+      actionType: 'navigate',
+      route: '/rewards',
+      priority: 70,
+    })
+  }
+
+  // Coupons about to lapse — same catalog and window as the "Expiring
+  // soon" card. No combined ₹ total (see benefits.controller.js's
+  // COUPON_CATALOG comment for why) — the count itself is the real,
+  // actionable fact.
+  if (expiringCoupons.length > 0) {
+    candidates.push({
+      id: 'expiring_coupons',
+      category: 'coupons',
+      title: `${expiringCoupons.length} coupon${expiringCoupons.length === 1 ? '' : 's'} expiring soon`,
+      amount: null,
+      kind: 'informational',
+      description: `You have ${expiringCoupons.length} unused coupon${expiringCoupons.length === 1 ? '' : 's'} (${expiringCoupons.map((c) => c.brand).join(', ')}) expiring within ${EXPIRING_WITHIN_DAYS} days.`,
+      action: 'View Coupons',
+      actionType: 'navigate',
+      route: '/expiring-soon',
+      priority: 60,
+    })
+  }
+
+  // Evergreen — zero-fee salary advance, using the exact same real limit
+  // math as Wallet's Quick Limits (min of wallet balance and the catalog's
+  // salary-advance cap). Only shown once there's an actual limit to quote.
+  const salaryAdvanceOffer = LOAN_OFFERS.find((o) => o.id === 'salary')
+  const salaryAdvanceLimit = Math.min(user.wallet.balance, salaryAdvanceOffer.maxAmountValue)
+  if (salaryAdvanceLimit > 0) {
+    candidates.push({
+      id: 'salary_advance_available',
+      category: 'advance',
+      title: 'Zero-fee salary advance available',
+      amount: null,
+      kind: 'available_credit',
+      description: `You're eligible for up to ₹${salaryAdvanceLimit.toLocaleString('en-IN')} as a zero-interest salary advance if you need quick cash — no paperwork.`,
+      action: 'Check Eligibility',
+      actionType: 'navigate',
+      route: '/loan-offers',
+      priority: 20,
+    })
+  }
+
+  // Evergreen — idle balance, only relevant once there's a balance to act on.
+  if (user.wallet.balance > 0) {
+    candidates.push({
+      id: 'idle_balance',
+      category: 'investment',
+      title: 'Your balance could be working harder',
+      amount: null,
+      kind: 'informational',
+      description: `You're holding ₹${user.wallet.balance.toLocaleString('en-IN')} in your wallet. Gold is a low-volatility way to park part of it instead of leaving it idle.`,
+      action: 'Explore Gold',
+      actionType: 'navigate',
+      route: '/gold-silver',
+      priority: 10,
+    })
+  }
+
+  return candidates
+}
+
+exports.getHiddenMoney = async (req, res, next) => {
+  try {
+    const candidates = await buildHiddenMoneyCandidates(req.user._id)
+
+    const items = candidates
+      .sort((a, b) => b.priority - a.priority)
+      .slice(0, 4)
+      .map(({ priority, ...item }) => item)
+
+    const totalFound = items
+      .filter((item) => item.kind === 'monthly_leak')
+      .reduce((sum, item) => sum + item.amount, 0)
+
+    res.json({ success: true, totalFound, items, generatedAt: new Date().toISOString() })
+  } catch (err) { next(err) }
 }
 
 // ─────────────────────────────────────────────
