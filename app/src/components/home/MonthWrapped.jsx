@@ -19,15 +19,16 @@ const MONTHS = [
   "December",
 ];
 
-function getPrevMonthName() {
-  const d = new Date();
-  d.setMonth(d.getMonth() - 1);
-  return MONTHS[d.getMonth()];
+// Matches StoriesPage.jsx / monthlyWrapped.js's scope — "this month so
+// far", so tapping through always shows real, non-zero activity instead
+// of last month's (mostly empty, for anyone checking mid-month) recap.
+function getCurrentMonthName() {
+  return MONTHS[new Date().getMonth()];
 }
 
 export default function MonthWrapped() {
   const navigate = useNavigate();
-  const prevMonth = getPrevMonthName();
+  const currentMonth = getCurrentMonthName();
 
   return (
     <div
@@ -44,7 +45,7 @@ export default function MonthWrapped() {
 
       <div className="month-wrapped__row">
         <div className="month-wrapped__body">
-          <p className="month-wrapped__title">{prevMonth} Wrapped Up</p>
+          <p className="month-wrapped__title">{currentMonth} Wrapped Up</p>
           <p className="month-wrapped__sub">See your monthly report</p>
         </div>
 

@@ -9,6 +9,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { rewardsApi } from "../services/api";
+import AppHeader from "../components/AppHeader";
 import Navbar from "../components/Navbar";
 import "./RewardsPage.css";
 
@@ -29,7 +30,7 @@ import earnIcon from "../assets/icons/earn-points.svg";
 import redeemIcon from "../assets/icons/redeem-points.svg";
 import enjoyIcon from "../assets/icons/enjoy-benefits.svg";
 
-import walletIcon from "../assets/icons/wallet.svg";
+import piggyBankIcon from "../assets/icons/pig-icon.svg";
 
 // ── Helpers ──────────────────────────────────────────────
 const POINTS_TO_RUPEES = (pts) => (pts / 100).toLocaleString("en-IN");
@@ -129,7 +130,7 @@ function BadgeJourneyCard({ earnedBadges }) {
     <div className="badge-card">
       <div className="badge-card-header">
         <p className="badge-card-title">Your badge journey</p>
-        <button className="view-all-btn">View all &rsaquo;</button>
+        {/* <button className="view-all-btn">View all &rsaquo;</button> */}
       </div>
 
       <div className="badge-track">
@@ -272,6 +273,8 @@ export default function RewardsPage() {
 
   return (
     <div className="rewards-root">
+      <AppHeader />
+
       <div className="rewards-scroll">
         {/* ── Top bar ── */}
         <div className="rewards-topbar">
@@ -289,27 +292,26 @@ export default function RewardsPage() {
 
         {/* ── Reward balance card ── */}
         <div className="balance-card">
-          <p className="balance-card-title">Reward balance</p>
-          <div className="balance-main-row">
-            <img
-              src={walletIcon}
-              alt="wallet"
-              className="balance-wallet-icon"
-            />
-            <div className="balance-pts-wrap">
-              <p className="balance-pts">
-                {rewardPoints.toLocaleString("en-IN")}
-              </p>
-              <p className="balance-label">Reward points</p>
+          <div className="balance-card-left">
+            <p className="balance-card-title">Reward balance</p>
+            <p className="balance-pts">
+              {rewardPoints.toLocaleString("en-IN")}
+            </p>
+            <p className="balance-label">Reward points</p>
+            <div className="balance-footer">
+              <span className="balance-rupee">
+                ₹{rewardPoints.toLocaleString("en-IN")} value
+              </span>
+              <span className="balance-dot">•</span>
+              <span className="balance-updated">Last updated today</span>
             </div>
           </div>
-          <div className="balance-footer">
-            <span className="balance-rupee">
-              ₹{rewardPoints.toLocaleString("en-IN")} value
-            </span>
-            <span className="balance-dot">•</span>
-            <span className="balance-updated">Last updated today</span>
-          </div>
+          <img
+            src={piggyBankIcon}
+            alt=""
+            aria-hidden="true"
+            className="balance-piggy-icon"
+          />
         </div>
 
         {/* ── Leaderboard preview ── */}
@@ -370,7 +372,7 @@ export default function RewardsPage() {
                 Subscribe to your favorite services
               </p>
             </div>
-            <button className="view-all-btn">View all &rsaquo;</button>
+            {/* <button className="view-all-btn">View all &rsaquo;</button> */}
           </div>
 
           {redeemMsg && (

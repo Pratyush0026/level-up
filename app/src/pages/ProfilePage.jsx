@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { userApi } from '../services/api'
+import { userApi, feedbackApi } from '../services/api'
 import Navbar from '../components/Navbar'
+import FeedbackModal from '../components/feedback/FeedbackModal'
 import './ProfilePage.css'
 
 const menuItems = [
+  { id: 'my-purchases',  icon: 'icon-store',         label: 'My purchases',       emoji: '🛍️', route: '/my-purchases' },
+  { id: 'availed-benefits', icon: 'icon-offer',      label: 'Availed benefits',   emoji: '🎁', route: '/availed-benefits' },
+  { id: 'feedback',      icon: 'icon-feedback',       label: 'Feedback',           emoji: '💬' },
   { id: 'subscriptions', icon: 'icon-subscriptions', label: 'My subscriptions',   emoji: '≡' },
   { id: 'cards',         icon: 'icon-cards',         label: 'Saved cards & bank', emoji: '🪪' },
   { id: 'help',          icon: 'icon-help',           label: 'Help center',        emoji: '?' },
@@ -44,6 +48,29 @@ export default function ProfilePage() {
   })
   const [editLoading, setEditLoading] = useState(false)
   const [editError, setEditError] = useState('')
+
+  // Feedback: one submission per calendar month, enforced server-side —
+  // check status before opening so an already-done month shows a toast
+  // instead of the form. See FeedbackModal.jsx for the other entry point
+  // (auto-opened from HomePage 2s after the Stories/Wrapped recap ends).
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false)
+  const [feedbackToast, setFeedbackToast] = useState('')
+
+  const handleFeedbackClick = async () => {
+    try {
+      const res = await feedbackApi.getStatus()
+      if (res.success && res.hasSubmittedThisMonth) {
+        setFeedbackToast('Feedback already submitted')
+        setTimeout(() => setFeedbackToast(''), 2500)
+        return
+      }
+    } catch (err) {
+      console.error('Failed to check feedback status', err)
+      // Fail open — the backend's unique index still enforces "once a
+      // month" even if this status check couldn't be reached.
+    }
+    setShowFeedbackModal(true)
+  }
 
   const handleLogout = () => {
     logout()
@@ -148,7 +175,11 @@ export default function ProfilePage() {
         {/* Menu */}
         <div className="profile-menu">
           {menuItems.map(item => (
-            <MenuRow key={item.id} item={item} onClick={() => {}} />
+            <MenuRow
+              key={item.id}
+              item={item}
+              onClick={() => (item.id === 'feedback' ? handleFeedbackClick() : item.route && navigate(item.route))}
+            />
           ))}
 
           {/* Divider before logout */}
@@ -251,6 +282,15 @@ export default function ProfilePage() {
           </div>
         </div>
       )}
+
+      {showFeedbackModal && (
+        <FeedbackModal
+          onClose={() => setShowFeedbackModal(false)}
+          onSubmitted={() => setShowFeedbackModal(false)}
+        />
+      )}
+
+      {feedbackToast && <div className="profile-toast">{feedbackToast}</div>}
 
       <Navbar />
     </div>

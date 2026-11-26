@@ -11,7 +11,7 @@ import tabWellnessActiveIcon from "../../assets/icons/wellness-active.svg";
 
 const TABS = [
   { id: "all", label: "All", icon: tabAllIcon },
-  { id: "money", label: "Money", icon: tabMoneyIcon, activeIcon: tabMoneyActiveIcon },
+  { id: "money", label: "Money", icon: tabMoneyActiveIcon, activeIcon: tabMoneyActiveIcon },
   { id: "offers", label: "Offers", icon: tabOffersIcon, activeIcon: tabOffersActiveIcon },
   { id: "wellness", label: "Wellness", icon: tabWellnessIcon, activeIcon: tabWellnessActiveIcon },
 ];

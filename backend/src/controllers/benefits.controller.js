@@ -40,6 +40,8 @@ const Redemption = require('../models/Redemption.model')
 const CouponCollection = require('../models/CouponCollection.model')
 const OfferCollection = require('../models/OfferCollection.model')
 const HealthBenefitRequest = require('../models/HealthBenefitRequest.model')
+const User = require('../models/User.model')
+const Transaction = require('../models/Transaction.model')
 const { createNotification } = require('./notification.controller')
 
 // ── Benefits catalog — replace with a DB-backed table in production ──
@@ -89,6 +91,16 @@ const OFFER_CATALOG = [
   { id: 'offer_anytime_fitness_25', brand: 'Anytime Fitness', logo: 'anytime_fitness', category: 'fitness', title: '25% Off', subtitle: 'On annual membership', ctaLabel: 'View offer', ctaVariant: 'outline', route: '/benefits-plus' },
   { id: 'offer_muscleblaze_1000', brand: 'MuscleBlaze', logo: 'muscleblaze', category: 'fitness', title: '₹1000 off', subtitle: 'On purchase above ₹6999', ctaLabel: 'Use now', ctaVariant: 'filled', route: '/benefits-plus' },
 ]
+
+// Extracts a real ₹ figure from an offer's title (e.g. "₹80 cashback",
+// "₹1000 off") so availing it can credit that exact amount to the wallet.
+// Returns null for %-off or free-item offers ("20% Off", "1 free pizza") —
+// same reasoning as COUPON_CATALOG's comment below: there's no fixed base
+// to compute a real number from, so we don't invent one.
+function parseOfferCashback(offer) {
+  const match = /₹(\d+)/.exec(offer.title)
+  return match ? Number(match[1]) : null
+}
 
 // ── Coupon codes shown in the Home screen's "Coupons for you" carousel ──
 // `expiresInDays` backs the "Expiring soon" card. We deliberately don't
@@ -367,7 +379,15 @@ exports.collectCoupon = async (req, res, next) => {
 // Records a personalized brand offer as availed (tapped "Use now"/"View
 // offer") — feeds the Profile tab's "Availed benefits" history and fires a
 // notification, exactly like collectCoupon above. Idempotent: availing the
-// same offer twice is a silent no-op, not a second notification.
+// same offer twice is a silent no-op, not a second notification — and,
+// below, not a second wallet credit either. The OfferCollection unique
+// index (user+offerId) is what actually enforces that: a duplicate
+// create() always throws E11000, even under concurrent requests, so the
+// credit block can never run twice for the same user+offer.
+//
+// Offers with a real ₹ figure in their title (see parseOfferCashback)
+// credit that exact amount to the wallet as a genuine Transaction — this
+// is what backs the Stories "wallet savings" slide's Cashback number.
 // ─────────────────────────────────────────────────────────
 exports.availOffer = async (req, res, next) => {
   try {
@@ -391,17 +411,39 @@ exports.availOffer = async (req, res, next) => {
       alreadyAvailed = true
     }
 
+    let creditedAmount = null
     if (!alreadyAvailed) {
+      creditedAmount = parseOfferCashback(offer)
+      if (creditedAmount) {
+        const updatedUser = await User.findByIdAndUpdate(
+          req.user._id,
+          { $inc: { 'wallet.balance': creditedAmount, 'wallet.cashbackEarned': creditedAmount } },
+          { new: true, select: 'wallet' },
+        )
+        await Transaction.create({
+          user: req.user._id,
+          empId: req.user.empId,
+          type: 'cashback',
+          amount: creditedAmount,
+          balanceAfter: updatedUser.wallet.balance,
+          description: `Cashback from ${offer.brand} — ${offer.title}`,
+          category: 'cashback',
+          status: 'completed',
+        })
+      }
+
       await createNotification(req.user._id, {
         title: 'Offer availed! 🎉',
-        desc: `${offer.brand} — ${offer.title}, ${offer.subtitle}`,
+        desc: creditedAmount
+          ? `${offer.brand} — ₹${creditedAmount} cashback credited to your wallet`
+          : `${offer.brand} — ${offer.title}, ${offer.subtitle}`,
         icon: 'icon-offer',
         emoji: '🎉',
         bg: '#ECF5FD',
       })
     }
 
-    res.json({ success: true, message: 'Offer availed' })
+    res.json({ success: true, message: 'Offer availed', creditedAmount })
   } catch (err) { next(err) }
 }
 

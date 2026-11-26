@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { benefitsApi } from "../../services/api";
 import "./CouponCard.css";
 
 export default function CouponCard({ coupon }) {
@@ -12,6 +13,11 @@ export default function CouponCard({ coupon }) {
     } catch {
       // Clipboard API unavailable (e.g. insecure context) — nothing to fall back to.
     }
+
+    // Fire-and-forget: records the collection for Profile > Availed benefits
+    // and triggers a notification. Copying the code already worked above,
+    // so this shouldn't block or fail the user-visible action either way.
+    benefitsApi.collectCoupon(coupon.id).catch((err) => console.error("Failed to record coupon collection", err));
   };
 
   return (

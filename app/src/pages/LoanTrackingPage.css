@@ -1,0 +1,324 @@
+.ltp-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.ltp-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ltp-back {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #1a1a2e;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ltp-header-title {
+  flex: 1;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000000;
+}
+
+.ltp-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+/* ── Summary grid ── */
+.ltp-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ltp-summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.ltp-summary-label {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+}
+
+.ltp-summary-value {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1a1a2e;
+}
+
+.ltp-summary-value--overdue {
+  color: #e0546b;
+}
+
+/* ── Upcoming EMI ── */
+.ltp-emi-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.ltp-emi-label {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+.ltp-emi-sub {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 2px;
+}
+
+.ltp-emi-due {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 2px;
+}
+
+.ltp-pay-btn {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #4e50bb;
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ltp-pay-btn:active {
+  opacity: 0.9;
+}
+
+/* ── Tabs ── */
+.ltp-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ltp-tab {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 100px;
+  background: #f0f0f2;
+  color: #676767;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ltp-tab--active {
+  background: #ede9fb;
+  color: #4e50bb;
+}
+
+/* ── Loan cards ── */
+.ltp-loan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ltp-loan-card {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.ltp-loan-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ltp-loan-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+.ltp-loan-sub {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 2px;
+}
+
+.ltp-status {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ltp-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.ltp-status--active {
+  background: var(--Green-Light, #e4ffeb);
+  color: #1f9d55;
+}
+
+.ltp-status--active .ltp-status-dot {
+  background: #1f9d55;
+}
+
+.ltp-status--closed {
+  background: #fdf1e4;
+  color: #c97b1f;
+}
+
+.ltp-status--closed .ltp-status-dot {
+  background: #c97b1f;
+}
+
+.ltp-loan-amount {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #1a1a2e;
+  margin-top: 10px;
+}
+
+.ltp-progress-track {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 100px;
+  background: #f0f0f2;
+  overflow: hidden;
+}
+
+.ltp-progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: #3da16c;
+}
+
+.ltp-progress-fill--closed {
+  background: #c97b1f;
+}
+
+.ltp-loan-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ltp-loan-paid {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+}
+
+.ltp-details-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: #4e50bb;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ── Financial snapshot ── */
+.ltp-snapshot-card {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.ltp-snapshot-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+.ltp-snapshot-emp {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 4px;
+}
+
+.ltp-download-btn {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4e50bb;
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ltp-download-btn:active {
+  opacity: 0.9;
+}

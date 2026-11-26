@@ -112,6 +112,13 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+/* ── Shared top-of-slide badge icon (real design assets, see StoriesPage.jsx imports) ── */
+.story-top-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
 /* ── Story 1: Month intro ── */
 .story-1 {
   justify-content: flex-start;
@@ -124,26 +131,17 @@
 
 .story-1-text {}
 
-.s1-hi {
-  font-size: 36px;
-  font-weight: 800;
+.s1-heading {
+  font-family: 'Sarabun', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 0;
   color: #fff;
-  line-height: 1.1;
 }
 
-.s1-sub {
-  font-size: 36px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.2;
-}
-
-.s1-highlight {
-  font-size: 44px;
-  font-weight: 900;
+.s1-highlight-word {
   color: #C084FC;
-  line-height: 1.1;
-  margin-top: 2px;
 }
 
 .story-swipe-hint {
@@ -268,55 +266,216 @@
   font-weight: 500;
 }
 
-/* ── Story 5: Life Score ── */
-.story-5 {
+/* ── Wallet savings breakdown ── */
+.story-wallet {
   justify-content: flex-start;
   padding-top: 40px;
 }
 
-.story-5-text {}
-
-.s5-label {
+.sw-label {
   font-size: 18px;
-  color: rgba(255,255,255,0.8);
-  font-weight: 600;
-  margin-bottom: 8px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  margin-top: 8px;
 }
 
-.s5-stat {
-  font-size: 52px;
+.sw-stat {
+  font-size: 56px;
   font-weight: 900;
-  color: #3DA16C;
-  line-height: 1.1;
+  color: #fff;
+  line-height: 1.05;
+  margin-top: 2px;
 }
 
-.s5-rank-row {
+.sw-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.sw-breakdown {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 10px;
 }
 
-.s5-rank {
-  font-size: 16px;
-  font-weight: 700;
+.sw-breakdown-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+}
+
+.sw-breakdown-value {
+  font-size: 18px;
+  font-weight: 800;
   color: #fff;
 }
 
-.s5-company {
-  font-size: 14px;
-  color: rgba(255,255,255,0.6);
-  margin-top: 2px;
+.sw-breakdown-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
   font-weight: 500;
 }
 
-.story-5-chart {
-  margin-top: auto;
-  width: 100%;
-  padding-bottom: 4px;
+.sw-equiv-box {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
 }
 
-/* ── Story 6: Work-Life ── */
+.sw-equiv-title {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.sw-equiv-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.sw-equiv-row strong {
+  font-weight: 800;
+  color: #8B8FE8;
+}
+
+.sw-equiv-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw-equiv-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sw-empty {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+/* ── Achievement / leaderboard (top-5 users only) ── */
+.story-achievement {
+  justify-content: flex-start;
+  padding-top: 44px;
+  gap: 10px;
+}
+
+.sa-label {
+  font-size: 18px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.sa-badge {
+  font-size: 40px;
+  font-weight: 900;
+  color: #FFD57D;
+  line-height: 1.15;
+}
+
+/* Plain stacked block, left-aligned like everything else on this slide —
+   no overlap/rotation, each element on its own line. */
+.sa-badge-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-top: 8px;
+}
+
+.sa-peers-img {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: 32px;
+  object-fit: contain;
+  margin-top: 16px;
+}
+
+.sa-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  margin-top: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Activity: offers + coupons + purchases + wellness, combined ── */
+.story-activity {
+  justify-content: flex-start;
+  padding-top: 44px;
+}
+
+.sact-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #4E50BB;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.sact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 18px;
+}
+
+.sact-card-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.sact-card-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin-left: 5px;
+}
+
+.sact-card-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sact-empty {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+/* ── Story 6 (rendered last, id 9): Your focus areas / personalization ── */
 .story-6 {
   justify-content: flex-start;
   padding-top: 44px;

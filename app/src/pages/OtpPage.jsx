@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { authApi } from '../services/api'
+import hbIcon from '../assets/login/hb-icon.png'
+import hbOtp from '../assets/login/hb-otp.png'
+import otpShield from '../assets/login/otp-shield.png'
 import './OtpPage.css'
 
 export default function OtpPage() {
@@ -91,70 +94,64 @@ export default function OtpPage() {
 
   return (
     <div className="otp-root">
-      <div className="otp-hero" />
+      <img className="otp-logo" src={hbIcon} alt="Hamara Benefits" />
 
-      <div className="otp-sheet">
-        <div className="otp-sheet-notch">
-          <div className="otp-logo-badge">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <path d="M13 14C13 11.791 14.791 10 17 10H19C21.209 10 23 11.791 23 14C23 16.209 21.209 18 19 18H17C14.791 18 13 16.209 13 14Z" fill="white"/>
-              <path d="M10 25C10 22 13.134 20 18 20C22.866 20 26 22 26 25" stroke="white" strokeWidth="2.5" strokeLinecap="round"/>
-              <circle cx="27" cy="12" r="4" fill="#F4A230"/>
-            </svg>
+      <div className="otp-heading">
+        <h2 className="otp-title">
+          Enter OTP <img className="otp-title-icon" src={otpShield} alt="" aria-hidden="true" />
+        </h2>
+        <p className="otp-sub">Enter the security code we sent to</p>
+        <p className="otp-phone">{phone}</p>
+      </div>
+
+      <img className="otp-hero" src={hbOtp} alt="" aria-hidden="true" />
+
+      <div className="otp-body">
+        {/* Dev-only helper display */}
+        {devOtp && (
+          <div className="dev-otp-banner">
+            <span>Development Mode OTP: <strong>{devOtp}</strong></span>
           </div>
+        )}
+
+        {/* OTP boxes */}
+        <div className="otp-boxes" onPaste={handlePaste}>
+          {otp.map((digit, i) => (
+            <input
+              key={i}
+              ref={el => (inputs.current[i] = el)}
+              type="tel"
+              inputMode="numeric"
+              maxLength={1}
+              className={`otp-box ${digit ? 'filled' : ''} ${error ? 'error' : ''}`}
+              value={digit}
+              onChange={e => handleChange(i, e.target.value)}
+              onKeyDown={e => handleKeyDown(i, e)}
+            />
+          ))}
         </div>
 
-        <div className="otp-body">
-          <h2 className="otp-title">We just sent an SMS</h2>
-          <p className="otp-sub">Enter the security code we sent to</p>
-          <p className="otp-phone">{phone}</p>
+        {error && <p className="otp-error">{error}</p>}
 
-          {/* Dev-only helper display */}
-          {devOtp && (
-            <div className="dev-otp-banner">
-              <span>Development Mode OTP: <strong>{devOtp}</strong></span>
-            </div>
+        <button
+          className={`otp-cta w-full ${!isFilled ? 'outline' : ''}`}
+          onClick={handleVerify}
+          disabled={!isFilled || loading}
+        >
+          {loading ? <span className="btn-spinner" /> : 'Verify'}
+        </button>
+
+        <p className="otp-resend">
+          Didn't receive code?{' '}
+          {timer > 0 ? (
+            <span>
+              <button className="link-btn disabled" disabled>Resend</button>
+              {' '}- 00:{pad(timer)}
+            </span>
+          ) : (
+            <button className="link-btn" onClick={handleResend}>Resend</button>
           )}
-
-          {/* OTP boxes */}
-          <div className="otp-boxes" onPaste={handlePaste}>
-            {otp.map((digit, i) => (
-              <input
-                key={i}
-                ref={el => (inputs.current[i] = el)}
-                type="tel"
-                inputMode="numeric"
-                maxLength={1}
-                className={`otp-box ${digit ? 'filled' : ''} ${error ? 'error' : ''}`}
-                value={digit}
-                onChange={e => handleChange(i, e.target.value)}
-                onKeyDown={e => handleKeyDown(i, e)}
-              />
-            ))}
-          </div>
-
-          {error && <p className="otp-error">{error}</p>}
-
-          <button
-            className={`btn-primary w-full ${!isFilled ? 'outline' : ''}`}
-            onClick={handleVerify}
-            disabled={!isFilled || loading}
-          >
-            {loading ? <span className="btn-spinner" /> : 'Verify'}
-          </button>
-
-          <p className="otp-resend">
-            Didn't receive code?{' '}
-            {timer > 0 ? (
-              <span>
-                <button className="link-btn disabled" disabled>Resend</button>
-                {' '}- 00:{pad(timer)}
-              </span>
-            ) : (
-              <button className="link-btn" onClick={handleResend}>Resend</button>
-            )}
-          </p>
-        </div>
+        </p>
       </div>
     </div>
   )

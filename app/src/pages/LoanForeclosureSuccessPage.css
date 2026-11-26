@@ -1,0 +1,219 @@
+.lfs-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.lfs-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lfs-back {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #1a1a2e;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lfs-header-title {
+  flex: 1;
+  text-align: center;
+  margin-right: 32px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000000;
+}
+
+.lfs-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px;
+}
+
+.lfs-loan-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1a1a2e;
+}
+
+.lfs-loan-sub {
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #959596;
+  margin-top: 2px;
+}
+
+/* ── Step indicator ── */
+.lfs-steps {
+  display: flex;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.lfs-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lfs-step-row {
+  display: flex;
+  align-items: center;
+}
+
+.lfs-step-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f4a230;
+}
+
+.lfs-step-line {
+  flex: 1;
+  height: 2px;
+  background: #f4a230;
+}
+
+.lfs-step-label {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #f4a230;
+}
+
+/* ── Result card ── */
+.lfs-card {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.lfs-check-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--Green-Light, #e4ffeb);
+  color: #1f9d55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lfs-success-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1a1a2e;
+}
+
+.lfs-success-sub {
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #959596;
+  margin-top: 6px;
+}
+
+.lfs-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 20px;
+}
+
+.lfs-detail-row:first-of-type {
+  margin-top: 24px;
+}
+
+.lfs-detail-label {
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #959596;
+}
+
+.lfs-detail-value {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+.lfs-status-pill {
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--Green-Light, #e4ffeb);
+  color: #1f9d55;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.lfs-cert-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #959596;
+  text-align: left;
+}
+
+/* ── Footer ── */
+.lfs-footer {
+  margin-top: 32px;
+}
+
+.lfs-foreclosed-on {
+  text-align: center;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  margin-bottom: 14px;
+}
+
+.lfs-download-btn {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #4e50bb;
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.lfs-download-btn:active {
+  opacity: 0.9;
+}

@@ -1,0 +1,89 @@
+.energy-chart {
+  margin-top: 28px;
+}
+
+.energy-chart__plot {
+  display: flex;
+  gap: 8px;
+  height: 130px;
+}
+
+.energy-chart__y-axis {
+  flex-shrink: 0;
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  padding-bottom: 1px;
+}
+
+.energy-chart__y-axis span {
+  font-family: "Sarabun", sans-serif;
+  font-size: 11px;
+  color: #b7b8c9;
+  line-height: 1;
+}
+
+.energy-chart__svg-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}
+
+.energy-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.energy-chart__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5457df;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px rgba(84, 87, 223, 0.18);
+}
+
+.energy-chart__bubble {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  background: #2b2d5c;
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.energy-chart__bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: #2b2d5c;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+
+.energy-chart__x-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-left: 36px;
+}
+
+.energy-chart__x-axis span {
+  font-family: "Sarabun", sans-serif;
+  font-size: 11px;
+  color: #959596;
+}

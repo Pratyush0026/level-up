@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { tasksApi } from '../services/api'
+import AppHeader from '../components/AppHeader'
 import Navbar from '../components/Navbar'
 import './ProgressPage.css'
 
@@ -146,6 +147,8 @@ export default function ProgressPage() {
 
   return (
     <div className="progress-root">
+      <AppHeader />
+
       <div className="progress-scroll">
         <h2 className="progress-heading">Tasks</h2>
 

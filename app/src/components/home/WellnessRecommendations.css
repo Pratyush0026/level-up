@@ -1,0 +1,75 @@
+.wellness-tips {
+  margin-top: 24px;
+}
+
+.wellness-tips__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1a1a2e;
+}
+
+.wellness-tips__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wellness-tip-card {
+  min-width: 0; /* let grid tracks shrink evenly instead of overflowing on narrow screens */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 16px;
+  padding: 14px 12px;
+}
+
+.wellness-tip-card--green {
+  background: var(--green-light, #f1f9f3);
+}
+
+.wellness-tip-card--blue {
+  background: var(--blue-light, #ecf5fd);
+}
+
+.wellness-tip-card--orange {
+  background: var(--peach-light, #fef5f0);
+}
+
+.wellness-tip-card__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.wellness-tip-card__title {
+  margin-top: 14px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: #1a1a2e;
+}
+
+.wellness-tip-card__desc {
+  margin-top: 6px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #676767;
+}
+
+@media (max-width: 340px) {
+  .wellness-tip-card {
+    padding: 12px 10px;
+  }
+
+  .wellness-tip-card__title {
+    font-size: 12.5px;
+  }
+
+  .wellness-tip-card__desc {
+    font-size: 11px;
+  }
+}

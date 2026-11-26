@@ -1,0 +1,461 @@
+/* Shared stylesheet for the whole financial-agent feature (FinancialAgentSheet
+   + ChatBubble + SuggestedChips + ToolResultCard) — these sub-components only
+   ever render inside this sheet, so one stylesheet avoids fragmenting one
+   visual unit across four tiny CSS files. */
+
+.fas {
+  position: absolute;
+  inset: 0;
+  z-index: 600;
+  visibility: hidden;
+  transition: visibility 0s linear 0.32s;
+}
+
+.fas.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.fas__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 35, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.fas.is-open .fas__scrim {
+  opacity: 1;
+}
+
+.fas__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.18);
+  transform: translateY(100%);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fas.is-open .fas__sheet {
+  transform: translateY(0);
+}
+
+.fas__handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 100px;
+  background: #e3e3e3;
+  margin: 10px auto 4px;
+  flex-shrink: 0;
+}
+
+.fas__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.fas__header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a2e;
+}
+
+.fas__header-title img {
+  width: 14px;
+  height: 17px;
+}
+
+.fas__close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: #676767;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fas__messages {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fas__empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #959596;
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  padding: 0 32px;
+}
+
+.fas__empty img {
+  width: 24px;
+  height: 29px;
+  opacity: 0.6;
+}
+
+.fas__tool-indicator {
+  text-align: center;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  color: #959596;
+}
+
+.fas__voice-error {
+  padding: 0 16px 8px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #e0546b;
+}
+
+/* ── Chat bubbles ── */
+.fas-bubble-row {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.fas-bubble-row.is-user {
+  justify-content: flex-end;
+}
+
+.fas-bubble-avatar {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #eeefff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fas-bubble-avatar img {
+  width: 10px;
+  height: 12px;
+}
+
+.fas-bubble-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 82%;
+}
+
+.fas-bubble-row.is-user .fas-bubble-stack {
+  max-width: 78%;
+}
+
+.fas-bubble {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.fas-bubble p {
+  margin: 0;
+}
+
+.fas-bubble p + p {
+  margin-top: 6px;
+}
+
+.fas-bubble--assistant {
+  background: #f6f6f9;
+  color: #1a1a2e;
+  border-bottom-left-radius: 4px;
+}
+
+.fas-bubble--user {
+  background: linear-gradient(190.93deg, #4e50bb 8.07%, #5d5fce 91.93%);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.fas-bubble__speak {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: none;
+  color: #959596;
+  cursor: pointer;
+  padding: 0;
+}
+
+.md-lite-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.md-lite-list li::before {
+  content: "• ";
+  color: inherit;
+}
+
+.fas-typing {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px 0;
+}
+
+.fas-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b7b8c9;
+  animation: fas-typing-bounce 1s infinite ease-in-out;
+}
+
+.fas-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.fas-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fas-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ── Tool result cards ── */
+.tool-card {
+  background: #ffffff;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+.tool-card--muted {
+  color: #959596;
+  font-style: italic;
+}
+
+.tool-card__title {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.tool-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tool-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tool-card__row-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.tool-card__row-amount {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #4e50bb;
+}
+
+.tool-card__row-amount.is-debit {
+  color: #e0546b;
+}
+
+.tool-card__row-amount.is-credit {
+  color: #3da16c;
+}
+
+.tool-card__badge {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 100px;
+  background: #fdeeee;
+  color: #e0546b;
+  font-size: 10px;
+  text-transform: none;
+}
+
+.tool-card__note {
+  margin: 8px 0 0;
+  color: #959596;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tool-card__score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.tool-card__score-label {
+  color: #676767;
+}
+
+.tool-card__score-value {
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.tool-card__score-unavailable {
+  color: #b7b8c9;
+  font-style: italic;
+}
+
+/* ── Suggested chips ── */
+.fas-chips {
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fas-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.fas-chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 100px;
+  border: 1px solid #d9dafc;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+.fas-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Composer ── */
+.fas__composer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #f0f0f0;
+}
+
+.fas__input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 100px;
+  border: none;
+  background: #f6f6f9;
+  font-family: "Sarabun", sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+.fas__input::placeholder {
+  color: #959596;
+}
+
+.fas__input:disabled {
+  opacity: 0.6;
+}
+
+.fas__mic,
+.fas__send {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fas__mic {
+  background: #f6f6f9;
+  color: #959596;
+}
+
+.fas__mic.is-listening {
+  background: #eeefff;
+  color: #4e50bb;
+  animation: fas-mic-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes fas-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(78, 80, 187, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(78, 80, 187, 0.12); }
+}
+
+.fas__send {
+  background: linear-gradient(190.93deg, #4e50bb 8.07%, #5d5fce 91.93%);
+  color: #ffffff;
+}
+
+.fas__send:disabled,
+.fas__mic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -39,6 +39,28 @@
   flex-shrink: 0;
 }
 
+.smart-search-trigger__caret {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  background: #959596;
+  animation: smart-search-caret-blink 1s step-end infinite;
+}
+
+@keyframes smart-search-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-search-trigger__caret {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* ── Overlay ── */
 .search-overlay {
   position: absolute;
@@ -161,13 +183,6 @@
 .search-overlay__submit img {
   width: 16px;
   height: 16px;
-}
-
-.search-overlay__hint {
-  margin-top: 8px;
-  font-family: "Sarabun", sans-serif;
-  font-size: 12px;
-  color: #e0546b;
 }
 
 /* ── Recent searches ── */

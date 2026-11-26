@@ -1,0 +1,274 @@
+.checkout-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+.checkout-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.checkout-back {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #1a1a2e;
+  cursor: pointer;
+  padding: 0;
+}
+
+.checkout-title {
+  flex: 1;
+  text-align: center;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000000;
+}
+
+.checkout-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+.checkout-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.checkout-error {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #e0546b;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ── Product summary card ── */
+.checkout-product-card {
+  display: flex;
+  gap: 14px;
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.checkout-product-card__image-wrap {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  background: var(--neutral-100, #f8f9fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.checkout-product-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.checkout-product-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.checkout-product-card__name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a2e;
+  line-height: 1.35;
+}
+
+.checkout-product-card__brand {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #959596;
+}
+
+.checkout-product-card__price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.checkout-product-card__price-original {
+  font-size: 12px;
+  color: #b7b8c9;
+  text-decoration: line-through;
+}
+
+.checkout-product-card__price {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.checkout-product-card__discount {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green, #3da16c);
+}
+
+/* ── Order summary ── */
+.checkout-summary {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.checkout-summary__title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+.checkout-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #5e6977;
+  padding: 4px 0;
+}
+
+.checkout-summary__row--total {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed #e0e0e0;
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 14px;
+}
+
+/* ── Wallet card ── */
+.checkout-wallet-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--neutral-200, #d4dae2);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.checkout-wallet-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--purple-light, #f8f1fb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checkout-wallet-card__label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+.checkout-wallet-card__balance {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 2px;
+}
+
+.checkout-insufficient {
+  background: #fff5ec;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.checkout-insufficient p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #b06a1a;
+  margin-bottom: 10px;
+}
+
+.checkout-secondary-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--primary-base, #8100d1);
+  background: #fff;
+  color: var(--primary-base, #8100d1);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ── Success state ── */
+.checkout-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 12px 12px;
+  gap: 6px;
+}
+
+.checkout-success h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: #1a1a2e;
+  margin-top: 8px;
+}
+
+.checkout-success p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #5e6977;
+}
+
+.checkout-success__balance {
+  font-weight: 700;
+  color: #1a1a2e !important;
+  margin-top: 4px;
+}
+
+.checkout-success__actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}

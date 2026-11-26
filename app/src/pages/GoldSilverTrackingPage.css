@@ -1,0 +1,272 @@
+.gsp-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.gsp-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.gsp-back {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #1a1a2e;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gsp-title {
+  flex: 1;
+  text-align: center;
+  margin-right: 32px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000000;
+}
+
+.gsp-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+.gsp-card {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.gsp-card-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.gsp-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gsp-sip-cta {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4e50bb;
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.gsp-sip-cta:active {
+  opacity: 0.9;
+}
+
+.gsp-card-subtitle {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+  margin-top: 2px;
+  margin-bottom: 6px;
+}
+
+/* ── Gold journey ── */
+.gsp-journey-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.gsp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gsp-stat-label {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+}
+
+.gsp-stat-value {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.gsp-stat-value--positive {
+  color: #3da16c;
+}
+
+.gsp-gain {
+  margin-top: 14px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.gsp-gain.is-positive {
+  color: #3da16c;
+}
+
+.gsp-gain.is-negative {
+  color: #e0546b;
+}
+
+.gsp-empty-note {
+  margin-top: 14px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #959596;
+}
+
+/* ── Market insights ── */
+.gsp-metal-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.gsp-card-subtitle + .gsp-metal-row {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.gsp-metal-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gsp-metal-row__graph {
+  flex-shrink: 0;
+  width: 152px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.gsp-metal-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gsp-metal-row__label {
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  color: #959596;
+}
+
+.gsp-metal-row__price {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1a1a2e;
+}
+
+.gsp-metal-row__change {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.gsp-metal-row__change.is-up {
+  color: #3da16c;
+}
+
+.gsp-metal-row__change.is-down {
+  color: #e0546b;
+}
+
+.gsp-metal-row__chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gsp-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.gsp-chip--label {
+  background: var(--Green-Light, #e4ffeb);
+  color: #1f9d55;
+}
+
+.gsp-chip--confidence {
+  background: #f0f0f2;
+  color: #676767;
+}
+
+.gsp-disclaimer {
+  margin-top: 16px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #b7b8c9;
+}
+
+.gsp-error {
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #e0546b;
+  text-align: center;
+  padding: 12px;
+}
+
+.gsp-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(129, 0, 209, 0.2);
+  border-top-color: #4e50bb;
+  border-radius: 50%;
+  animation: gsp-spin 0.7s linear infinite;
+}
+
+@keyframes gsp-spin {
+  to { transform: rotate(360deg); }
+}

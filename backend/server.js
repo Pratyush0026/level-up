@@ -22,6 +22,9 @@ const metalPricesRoutes = require('./src/routes/metalPrices.routes')
 const wellnessRoutes = require('./src/routes/wellness.routes')
 const healthBenefitsRoutes = require('./src/routes/healthBenefits.routes')
 const storeRoutes = require('./src/routes/store.routes')
+const taxFilingRoutes = require('./src/routes/taxFiling.routes')
+const feedbackRoutes = require('./src/routes/feedback.routes')
+const storiesRoutes = require('./src/routes/stories.routes')
 
 const { errorHandler, notFound } = require('./src/middleware/errorHandler')
 
@@ -92,6 +95,9 @@ app.use('/api/metal-prices', metalPricesRoutes)
 app.use('/api/wellness',    wellnessRoutes)
 app.use('/api/health-benefits', healthBenefitsRoutes)
 app.use('/api/store',      storeRoutes)
+app.use('/api/tax-filing', taxFilingRoutes)
+app.use('/api/feedback',  feedbackRoutes)
+app.use('/api/stories',   storiesRoutes)
 
 app.use(notFound)
 

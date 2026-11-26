@@ -7,6 +7,7 @@ const logger = require('../config/logger')
 const { getUpcomingBills, getSubscriptions } = require('../services/financialAgent/tools')
 const { COUPON_CATALOG, EXPIRING_WITHIN_DAYS } = require('./benefits.controller')
 const { LOAN_OFFERS } = require('./wallet.controller')
+const { buildActivitySnapshot, deriveRuleBasedInsights, KEY_META } = require('../services/activitySnapshot')
 
 // Lazy-initialize OpenAI so it only loads after dotenv is ready
 let _openai = null
@@ -52,7 +53,34 @@ async function buildUserContext(userId) {
       highImpact: completedTasks.filter(t => ['high', 'very_high'].includes(t.completion?.impact)).length,
       recentTitles: completedTasks.slice(0, 3).map(t => t.title),
     },
+    preferences: {
+      categories: user.preferences?.categories || [],
+      financialGoal: user.preferences?.financialGoal || null,
+    },
   }
+}
+
+// Rule-based fallback for `personalizedFact`, mirroring the style of the
+// AI-generated version — used both when OpenAI fails and as a same-shape
+// building block the prompt-based version can't contradict (grounded only
+// in the categories/goal the user actually picked, never a fabricated stat).
+function fallbackPersonalizedFact(name, categories, financialGoal) {
+  const goalCopy = {
+    save_more: 'building up savings',
+    pay_off_loans: 'paying off loans faster',
+    grow_investments: 'growing your investments',
+    exploring: 'exploring your options',
+  }
+  if (!categories?.length) {
+    return `${name}, personalize your experience with your favorite categories to get benefits tailored just for you.`
+  }
+  const categoryList = categories.length <= 2
+    ? categories.join(' and ')
+    : `${categories.slice(0, -1).join(', ')} and ${categories[categories.length - 1]}`
+  const goalPart = financialGoal && goalCopy[financialGoal]
+    ? ` while ${goalCopy[financialGoal]}`
+    : ''
+  return `${name}, your picks in ${categoryList} are shaping which offers and coupons land in front of you${goalPart}.`
 }
 
 // ─────────────────────────────────────────────
@@ -64,9 +92,9 @@ exports.getMonthlyInsight = async (req, res, next) => {
     const context = await buildUserContext(req.user._id)
 
     const prompt = `You are the LevelUp AI — a friendly, motivating coach for employees.
-    
+
 Based on this employee's data for the past month, write a concise, personalized monthly insight report.
-Format: JSON with these exact keys: summary, highlights (array of 3 strings), improvements (array of 2 strings), workStyle (2 words e.g. "Momentum Machine"), energyScore, prediction.
+Format: JSON with these exact keys: summary, highlights (array of 3 strings), improvements (array of 2 strings), workStyle (2 words e.g. "Momentum Machine"), energyScore, prediction, personalizedFact.
 
 Employee data:
 ${JSON.stringify(context, null, 2)}
@@ -78,6 +106,7 @@ Rules:
 - workStyle: a catchy 2-word label for their work personality this month
 - energyScore: number 0–100 based on activity
 - prediction: 1 sentence about their next month if they keep up
+- personalizedFact: 1 short sentence (under 25 words) personalized to their selected interest categories (${context.preferences.categories.join(', ') || 'none picked yet'}) and financial goal (${context.preferences.financialGoal || 'none picked yet'}). It must only reference those real preferences — never invent a statistic, percentage, or claim about other users that isn't in the data above. If they have no categories picked, encourage them to personalize their experience instead.
 - Respond ONLY with valid JSON, no markdown`
 
     const completion = await getOpenAI().chat.completions.create({
@@ -122,6 +151,11 @@ Rules:
         workStyle: 'Momentum Machine',
         energyScore: 70,
         prediction: 'If you keep this up, your Life Score could reach 800+ next month!',
+        personalizedFact: fallbackPersonalizedFact(
+          req.user.name.split(' ')[0],
+          req.user.preferences?.categories,
+          req.user.preferences?.financialGoal,
+        ),
         generatedAt: new Date().toISOString(),
         isFallback: true,
       },
@@ -289,56 +323,83 @@ exports.getHiddenMoney = async (req, res, next) => {
   } catch (err) { next(err) }
 }
 
+// Attaches the known {label, route} for each key the model (or the
+// rule-based fallback) returned — never trusts a route straight from the
+// model. Unknown keys still render (as plain, non-navigable text) instead
+// of being dropped, in case OpenAI invents a key outside KEY_META.
+function withKeyMeta(item) {
+  const meta = KEY_META[item.key]
+  return { ...item, label: meta?.label ?? item.title, route: meta?.route ?? null }
+}
+
+function attachKeyMeta(insights) {
+  const focusMeta = KEY_META[insights.focusArea.key]
+  return {
+    ...insights,
+    strengths: insights.strengths.map(withKeyMeta),
+    opportunities: insights.opportunities.map(withKeyMeta),
+    focusArea: {
+      ...insights.focusArea,
+      label: focusMeta?.label ?? insights.focusArea.summary,
+      route: focusMeta?.route ?? null,
+    },
+  }
+}
+
+// ─────────────────────────────────────────────
+// GET /api/insights/future-you/teaser
+// Cheap, real, non-AI teaser for the Home screen widget — no OpenAI call,
+// so it's not behind aiLimiter (same reasoning as getHiddenMoney below).
+// ─────────────────────────────────────────────
+exports.getFutureYouTeaser = async (req, res, next) => {
+  try {
+    const snapshot = await buildActivitySnapshot(req.user._id)
+    const insights = deriveRuleBasedInsights(snapshot)
+
+    res.json({
+      success: true,
+      headline: insights.headline,
+      topStrength: insights.strengths[0] ? withKeyMeta(insights.strengths[0]) : null,
+      topOpportunity: insights.opportunities[0] ? withKeyMeta(insights.opportunities[0]) : null,
+    })
+  } catch (err) { next(err) }
+}
+
 // ─────────────────────────────────────────────
 // GET /api/insights/future-you
-// AI-powered 1-year life prediction
+// AI-powered "what could you do better" analysis, grounded in real
+// activity (chatbot usage, offers/coupons, Store purchases, wallet
+// behaviour, wellness check-ins, tasks, ITR filing) instead of a
+// lifeScore-based number prediction — see activitySnapshot.js.
 // ─────────────────────────────────────────────
 exports.getFutureYou = async (req, res, next) => {
   try {
-    const context = await buildUserContext(req.user._id)
-    const currentScore = context.lifeScore.current
-    const currentSavings = context.wallet.totalSaved
+    const snapshot = await buildActivitySnapshot(req.user._id)
+    const validKeys = Object.keys(KEY_META)
 
-    const prompt = `You are the LevelUp AI — a data-driven life coach for employees.
+    const prompt = `You are the LevelUp AI — a warm, practical coach for employees, reasoning over what this person has actually done in the app (not a score).
 
-Predict this employee's life outcomes in EXACTLY 1 year from now, comparing "Current path" (if nothing changes) vs "Optimized path" (if they follow all recommendations).
+Employee activity data:
+${JSON.stringify(snapshot, null, 2)}
 
-Employee data:
-${JSON.stringify(context, null, 2)}
-
-Return ONLY valid JSON with this exact structure:
+Based ONLY on this real activity data, identify what they're doing well and what they could do better. Return ONLY valid JSON with this exact structure:
 {
-  "current": {
-    "lifeScore": <number, likely stagnant or declining>,
-    "bullets": ["<3 short negative outcomes, max 6 words each>"]
-  },
-  "optimized": {
-    "lifeScore": <number, realistically improved based on data>,
-    "bullets": ["<3 short positive outcomes, max 6 words each>"]
-  },
-  "metrics": {
-    "financialCurrent": <current total savings in INR>,
-    "financialOptimized": <projected savings in INR after 1 year of optimization>,
-    "stressCurrent": <estimated stress % 0-100>,
-    "stressOptimized": <stress % after improvements>,
-    "satisfactionCurrent": <work satisfaction % 0-100>,
-    "satisfactionOptimized": <satisfaction % after improvements>,
-    "energyCurrent": <energy/health % 0-100>,
-    "energyOptimized": <energy % after improvements>
-  },
-  "prediction": "<1 personalized motivating sentence about their 1-year journey, use first name ${context.name}>",
-  "actions": [
-    { "title": "<action title>", "desc": "<short desc under 10 words>", "impact": "<e.g. +50 pts>" },
-    { "title": "<action title>", "desc": "<short desc under 10 words>", "impact": "<e.g. ₹5K/mo>" },
-    { "title": "<action title>", "desc": "<short desc under 10 words>", "impact": "<e.g. 20% less>" }
-  ]
+  "headline": "<1 sentence, use first name ${snapshot.name}, naming the single biggest thing they could improve>",
+  "strengths": [
+    { "key": "<one of: ${validKeys.join(', ')}>", "title": "<3-5 word title>", "detail": "<1 short sentence grounded in their actual numbers above>" }
+  ],
+  "opportunities": [
+    { "key": "<one of: ${validKeys.join(', ')}>", "title": "<3-5 word title>", "detail": "<1 short sentence explaining the gap, grounded in their actual data>", "action": "<short imperative next step, under 8 words>" }
+  ],
+  "focusArea": { "key": "<same key as opportunities[0]>", "summary": "<one short phrase>" },
+  "narrative": "<2-3 sentences: what 'optimized future you' looks like in 6-12 months if they act on this>"
 }
 
 Rules:
-- Be realistic and data-driven — base all numbers on their actual current stats
-- lifeScore max is 1000; optimized should not exceed current + 250
-- financialOptimized should not be more than 5x financialCurrent unless savings were 0
-- Keep all bullet points under 7 words
+- 2-3 strengths, 2-4 opportunities, ordered most-impactful first
+- Every "key" MUST be exactly one of: ${validKeys.join(', ')} — never invent a new key
+- Only cite strengths/opportunities that data above actually supports — never invent activity that isn't in the data
+- Keep it encouraging and specific, not generic motivational filler
 - Respond ONLY with valid JSON, no markdown`
 
     const completion = await getOpenAI().chat.completions.create({
@@ -353,43 +414,29 @@ Rules:
 
     res.json({
       success: true,
-      ...result,
+      ...attachKeyMeta(result),
       generatedAt: new Date().toISOString(),
     })
   } catch (err) {
     logger.error(`[INSIGHTS] Future You error: ${err.message}`)
 
-    // Graceful fallback with realistic defaults
-    const user = req.user
-    const currentScore = user?.lifeScore || 500
-    const currentSavings = user?.wallet?.totalSaved || 0
+    // Graceful fallback — same rule-based engine as the Home teaser, so
+    // even when OpenAI is unavailable the analysis is still real and
+    // grounded in this user's actual activity, not generic boilerplate.
+    const snapshot = await buildActivitySnapshot(req.user._id).catch(() => null)
+    const insights = snapshot
+      ? deriveRuleBasedInsights(snapshot)
+      : {
+          headline: 'Keep exploring LevelUp to unlock a personalized analysis.',
+          strengths: [],
+          opportunities: [],
+          focusArea: { key: null, summary: 'Check back after using a few more features.' },
+          narrative: 'The more of LevelUp you use — benefits, wellness check-ins, the AI assistant — the more specific this analysis gets.',
+        }
 
     res.json({
       success: true,
-      current: {
-        lifeScore: Math.max(currentScore - 30, 300),
-        bullets: ['Stagnant savings growth', 'Rising stress & burnout risk', `Life score around ${Math.max(currentScore - 30, 300)}`],
-      },
-      optimized: {
-        lifeScore: Math.min(currentScore + 180, 950),
-        bullets: ['₹1.2L+ savings growth', 'Better work-life balance', `Life score: ${Math.min(currentScore + 180, 950)}+`],
-      },
-      metrics: {
-        financialCurrent: currentSavings,
-        financialOptimized: Math.max(currentSavings + 120000, 120000),
-        stressCurrent: 68,
-        stressOptimized: 35,
-        satisfactionCurrent: 58,
-        satisfactionOptimized: 82,
-        energyCurrent: 63,
-        energyOptimized: 86,
-      },
-      prediction: `If you stay consistent with your goals, ${user?.name?.split(' ')[0] || 'you'} can achieve a life score of ${Math.min(currentScore + 180, 950)} and save over ₹1.2L in the next 12 months!`,
-      actions: [
-        { title: 'Complete 3 tasks/week', desc: 'Boosts score & streak consistency', impact: '+80 pts' },
-        { title: 'Enable auto-deposit', desc: 'Save ₹5,000 monthly automatically', impact: '₹60K/yr' },
-        { title: 'Use wellness benefits', desc: 'Reduce stress & improve energy', impact: '30% less stress' },
-      ],
+      ...attachKeyMeta(insights),
       generatedAt: new Date().toISOString(),
       isFallback: true,
     })

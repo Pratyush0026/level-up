@@ -9,13 +9,13 @@ import investIcon from "../../assets/icons/quick-invest.svg";
 import chevronIcon from "../../assets/icons/chevron-right.svg";
 
 const ACTIONS = [
-  {
-    id: "recharge",
-    icon: rechargeIcon,
-    title: "Recharge & bills",
-    subtitle: "Cashback up to ₹300",
-    route: "/wallet",
-  },
+  // {
+  //   id: "recharge",
+  //   icon: rechargeIcon,
+  //   title: "Recharge & bills",
+  //   subtitle: "Cashback up to ₹300",
+  //   route: "/wallet",
+  // },
   {
     id: "health",
     icon: healthIcon,

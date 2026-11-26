@@ -1,0 +1,205 @@
+.money-reco {
+  margin-top: 24px;
+}
+
+.money-reco__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.money-reco__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.money-reco__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.money-reco__ai-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: #eeefff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #4e50bb;
+}
+
+.money-reco__ai-badge img {
+  width: 9.5px;
+  height: 12px;
+}
+
+.money-reco__view-all {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+.money-reco__view-all img {
+  width: 13px;
+  height: 11px;
+}
+
+.money-reco__row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.money-reco__row::-webkit-scrollbar {
+  display: none;
+}
+
+.reco-card {
+  flex: 0 0 calc(50% - 6px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.reco-card__tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.reco-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reco-card__title {
+  margin-top: 10px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a2e;
+}
+
+.reco-card__amount {
+  margin-top: 4px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #1a1a2e;
+}
+
+.reco-card__amount-suffix {
+  font-weight: 500;
+  font-size: 13px;
+  color: #676767;
+}
+
+.reco-card__points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.reco-card__points li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #1a1a2e;
+}
+
+.reco-card__point-marker {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+}
+
+.reco-card__cta {
+  width: 100%;
+  height: 35px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* ── Purple theme (loans) ── */
+.reco-card--purple .reco-card__tag,
+.reco-card--purple .reco-card__dot {
+  color: #4e50bb;
+}
+cd 
+.reco-card--purple .reco-card__dot,
+.reco-card--purple .reco-card__point-marker {
+  background: #4e50bb;
+}
+
+.reco-card--purple .reco-card__cta {
+  background: linear-gradient(190.93deg, #4e50bb 8.07%, #5d5fce 91.93%);
+}
+
+/* ── Green theme (investments) ── */
+.reco-card--green .reco-card__tag {
+  color: #1f9d55;
+}
+
+.reco-card--green .reco-card__dot,
+.reco-card--green .reco-card__point-marker {
+  background: #1f9d55;
+}
+
+.reco-card--green .reco-card__cta {
+  background: linear-gradient(190.93deg, #1f9d55 8.07%, #28b768 91.93%);
+}
+
+@media (max-width: 340px) {
+  .reco-card__title {
+    font-size: 14px;
+  }
+
+  .reco-card__amount {
+    font-size: 18px;
+  }
+}

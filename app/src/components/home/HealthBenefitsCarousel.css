@@ -1,0 +1,79 @@
+.health-reco {
+  margin-top: 20px;
+}
+
+.health-reco__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.health-reco__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.health-reco__ai-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #eeefff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #4e50bb;
+}
+
+.health-reco__ai-badge img {
+  width: 9.5px;
+  height: 12px;
+}
+
+.health-reco__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.health-reco__view-all {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #4e50bb;
+  white-space: nowrap;
+}
+
+.health-reco__view-all img {
+  width: 13px;
+  height: 11px;
+}
+
+.health-reco__row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.health-reco__row::-webkit-scrollbar {
+  display: none;
+}

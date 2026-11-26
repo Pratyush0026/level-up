@@ -35,11 +35,11 @@ export default function MissedSavings() {
 
       <div className="missed-savings__footer">
         <div className="missed-savings__amount-block">
-          <p className="missed-savings__lead">You could have saved</p>
+          <p className="missed-savings__lead">You could be saving</p>
           <p className="missed-savings__amount">
             ₹{amount.toLocaleString("en-IN")}
           </p>
-          <p className="missed-savings__period">In the last 30 days</p>
+          <p className="missed-savings__period">every month</p>
         </div>
 
         <button

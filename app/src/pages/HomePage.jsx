@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { insightsApi } from "../services/api";
+import { insightsApi, notificationApi, feedbackApi } from "../services/api";
+import WelcomeBenefitsSheet from "../components/onboarding/WelcomeBenefitsSheet";
+import FeedbackModal from "../components/feedback/FeedbackModal";
 import GreetingHeader from "../components/home/GreetingHeader";
 import SmartSearchBar from "../components/home/SmartSearchBar";
 import PersonalizedBenefits from "../components/home/PersonalizedBenefits";
@@ -16,24 +18,48 @@ import QuickWallet from "../components/home/QuickWallet";
 import MissedSavings from "../components/home/MissedSavings";
 import MonthWrapped from "../components/home/MonthWrapped";
 import FutureYouPreview from "../components/home/FutureYouPreview";
+import MoneyAssistantCard from "../components/home/MoneyAssistantCard";
+import LoanQuickCards from "../components/home/LoanQuickCards";
+import LoanTrackingCard from "../components/home/LoanTrackingCard";
+import MoneyQuickActions from "../components/home/MoneyQuickActions";
+import MoneyRecommendations from "../components/home/MoneyRecommendations";
+import FileITRCard from "../components/home/FileITRCard";
+import WellnessSection from "../components/home/WellnessSection";
 import Navbar from "../components/Navbar";
 import CircleProgress from "../components/CircleProgress";
 import "./HomePage.css";
 
+const VALID_TABS = ["all", "money", "offers", "wellness"];
+
 export default function HomePage() {
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const name = user?.name?.split(" ")[0] || "User";
 
-  // Dynamic States
-  const [activeTab, setActiveTab] = useState("all");
+
+  const tabParam = searchParams.get("tab");
+  const activeTab = VALID_TABS.includes(tabParam) ? tabParam : "all";
+
+  const handleTabChange = (tab) => {
+    setSearchParams(tab === "all" ? {} : { tab });
+  };
+
   const [energyScore, setEnergyScore] = useState(70);
+  const [hasUnreadNotifications, setHasUnreadNotifications] = useState(false);
+
+  // Show the "Welcome to Hamara Benefits" sheet once, right after a brand
+  // new user finishes onboarding — OnboardingPage navigates here with this
+  // nav state. Onboarding (and the preferences screen within it) is only
+  // ever shown to new signups, never nudged onto existing accounts.
+  const [welcomeSheetVariant, setWelcomeSheetVariant] = useState(() =>
+    location.state?.showWelcomeSheet === "new" ? "new" : null
+  );
 
   useEffect(() => {
-    // Refresh user profile stats on mount
     refreshUser();
 
-    // Fetch monthly insights for energy score
     insightsApi
       .getMonthly()
       .then((res) => {
@@ -42,7 +68,51 @@ export default function HomePage() {
         }
       })
       .catch((err) => console.error(err));
+
+
+    notificationApi
+      .getAll()
+      .then((res) => {
+        if (res.success) setHasUnreadNotifications((res.data || []).some((n) => !n.isRead));
+      })
+      .catch((err) => console.error(err));
   }, [refreshUser]);
+
+  // showFeedback: StoriesPage navigates here right as the monthly Wrapped
+  // recap ends; the popup itself appears 2s after landing (not instantly)
+  // so it doesn't feel like a jarring interruption. Checked against the
+  // server (not just "did we see the flag") since the once-a-month limit
+  // is enforced there — if they've already submitted this month (e.g. via
+  // Profile > Feedback earlier), this silently does nothing.
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+
+  // Clears both one-shot nav flags so a back navigation or refresh on
+  // /home doesn't re-trigger the welcome sheet or the feedback prompt.
+  useEffect(() => {
+    let feedbackTimer = null;
+
+    if (location.state?.showFeedback) {
+      feedbackTimer = setTimeout(() => {
+        feedbackApi
+          .getStatus()
+          .then((res) => {
+            if (res.success && !res.hasSubmittedThisMonth) setShowFeedbackModal(true);
+          })
+          .catch((err) => console.error("Failed to check feedback status", err));
+      }, 2000);
+    }
+    if (location.state?.showWelcomeSheet === "new" || location.state?.showFeedback) {
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+
+    return () => clearTimeout(feedbackTimer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleWelcomeProceed = () => {
+    setWelcomeSheetVariant(null);
+  };
+
 
   // Compute breakdown points
   const scoreBreakdown = user?.lifeScoreBreakdown || {
@@ -60,6 +130,7 @@ export default function HomePage() {
           <GreetingHeader
             name={name}
             avatarUrl={user?.avatar}
+            hasUnreadNotifications={hasUnreadNotifications}
             onNotificationClick={() => navigate("/notifications")}
             onProfileClick={() => navigate("/profile")}
           />
@@ -67,17 +138,42 @@ export default function HomePage() {
           <PersonalizedBenefits />
         </div>
 
-        <HomeContentTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        <HomeContentTabs activeTab={activeTab} onTabChange={handleTabChange} />
 
+        {activeTab === "money" ? (
+          <>
+            <MoneyAssistantCard />
+            <LoanQuickCards />
+            <LoanTrackingCard />
+            <MoneyQuickActions />
+            <MoneyRecommendations />
+            <QuickWallet />
+            <MissedSavings />
+            <FileITRCard />
+          </>
+        ) : activeTab === "offers" ? (
+          <>
+            <CouponsForYou />
+            <ExpiringSoon />
+          </>
+        ) : activeTab === "wellness" ? (
+          <WellnessSection />
+        ) : (
+          <>
         <NextBestAction />
+      
+        <MonthWrapped />
+          <QuickWallet />
+        <MissedSavings />
+        <FutureYouPreview />
         <CouponsForYou />
+
         <LoanOffers />
         <ExpiringSoon />
         <QuickActions />
-        <EnergyTip />
 
         {/* Life Score Card */}
-        <div className="ls-card">
+       {/* <div className="ls-card">
           <div className="ls-card-left">
             <div className="ls-card-label">
               Life score &nbsp;<span className="ls-info-btn">ℹ</span>
@@ -122,7 +218,10 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </div>
+        </div>*/}
+
+        <EnergyTip />
+
 
         {/* Streak bar */}
         {/* <div className="streak-bar">
@@ -193,19 +292,32 @@ export default function HomePage() {
           />
         </div> */}
 
-        <FutureYouPreview />
 
         {/* Quick Wallet */}
-        <QuickWallet />
-        <MissedSavings />
+      
 
-        {/* Month Wrapped */}
-        <MonthWrapped />
+       
 
         <div style={{ height: 24 }} />
+          </>
+        )}
       </div>
 
       <Navbar />
+
+      {welcomeSheetVariant && (
+        <WelcomeBenefitsSheet
+          variant={welcomeSheetVariant}
+          onProceed={handleWelcomeProceed}
+        />
+      )}
+
+      {showFeedbackModal && (
+        <FeedbackModal
+          onClose={() => setShowFeedbackModal(false)}
+          onSubmitted={() => setShowFeedbackModal(false)}
+        />
+      )}
     </div>
   );
 }

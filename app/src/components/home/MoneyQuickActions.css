@@ -1,0 +1,52 @@
+.money-quick-actions {
+  margin-top: 24px;
+}
+
+.money-quick-actions__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.money-quick-actions__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.money-quick-actions__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.money-quick-actions__item img {
+  width: 24px;
+  height: 24px;
+}
+
+.money-quick-actions__item span {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #1a1a2e;
+  text-align: center;
+}
+
+@media (max-width: 340px) {
+  .money-quick-actions__item {
+    padding: 10px 4px;
+  }
+
+  .money-quick-actions__item span {
+    font-size: 11px;
+  }
+}

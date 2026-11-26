@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { benefitsApi } from "../../services/api";
+import { useAutoScrollCarousel } from "../../hooks/useAutoScrollCarousel";
 import CouponCard from "./CouponCard";
 import "./CouponsForYou.css";
 
@@ -35,23 +36,25 @@ export default function CouponsForYou() {
       .catch((err) => console.error("Failed to load coupons", err));
   }, []);
 
+  const rowRef = useAutoScrollCarousel(coupons.length);
+
   if (!coupons.length) return null;
 
   return (
     <section className="coupons">
       <div className="coupons__header">
         <h2 className="coupons__title">Coupons for you</h2>
-        <button
+        {/* <button
           type="button"
           className="coupons__view-all"
           onClick={() => navigate("/benefits-plus")}
         >
           View all
           <img src={arrowRightIcon} alt="" />
-        </button>
+        </button> */}
       </div>
 
-      <div className="coupons__row">
+      <div className="coupons__row" ref={rowRef}>
         {coupons.map((coupon) => (
           <CouponCard
             key={coupon.id}

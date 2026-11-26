@@ -1,0 +1,13 @@
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: #ede9fb;
+  color: #4e50bb;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { benefitsApi } from "../../services/api";
+import { useAutoScrollCarousel } from "../../hooks/useAutoScrollCarousel";
 import OfferCard from "./OfferCard";
 import "./PersonalizedBenefits.css";
 
@@ -8,34 +9,51 @@ import "./PersonalizedBenefits.css";
 import aiSparkleIcon from "../../assets/icons/ai-sparkle.svg";
 import arrowRightIcon from "../../assets/icons/arrow-right.svg";
 import robotMascot from "../../assets/icons/robot-mascot.svg";
-import swiggyLogo from "../../assets/icons/swiggy.svg";
-import cultfitLogo from "../../assets/icons/cultfit-logo.svg";
-import zee5Logo from "../../assets/icons/zee5.svg";
-import zomatoLogo from "../../assets/icons/zomato.svg";
+import swiggyLogo from "../../assets/icons/offer-swiggy.svg";
+import zomatoLogo from "../../assets/icons/offer-zomato.svg";
+import dominosLogo from "../../assets/icons/offer-dominos.svg";
+import burgerSinghLogo from "../../assets/icons/offer-burgersingh.svg";
+import californiaBurritoLogo from "../../assets/icons/offer-californiab.svg";
+import cultfitLogo from "../../assets/icons/offer-cult.svg";
+import goldsGymLogo from "../../assets/icons/offer-goldgym.svg";
+import apolloHospitalsLogo from "../../assets/icons/offer-apollo.svg";
+import anytimeFitnessLogo from "../../assets/icons/offer-anytimef.svg";
+import muscleblazeLogo from "../../assets/icons/offer-mb.svg";
 
 const BRAND_LOGOS = {
   swiggy: swiggyLogo,
-  cultfit: cultfitLogo,
-  zee5: zee5Logo,
   zomato: zomatoLogo,
+  dominos: dominosLogo,
+  burgersingh: burgerSinghLogo,
+  california_burrito: californiaBurritoLogo,
+  cultfit: cultfitLogo,
+  golds_gym: goldsGymLogo,
+  apollo_hospitals: apolloHospitalsLogo,
+  anytime_fitness: anytimeFitnessLogo,
+  muscleblaze: muscleblazeLogo,
 };
 
 export default function PersonalizedBenefits() {
   const navigate = useNavigate();
   const [offers, setOffers] = useState([]);
+  const [isFallback, setIsFallback] = useState(false);
 
   useEffect(() => {
+    // scope: 'home' — filters to the user's picked categories (onboarding
+    // "Let's personalize your experience"), not just reorders. See
+    // benefitsApi.getOffers and benefits.controller.js's getOffers handler.
     benefitsApi
-      .getOffers()
+      .getOffers({ scope: "home" })
       .then((res) => {
-        if (res.success) setOffers(res.offers || []);
+        if (res.success) {
+          setOffers(res.offers || []);
+          setIsFallback(Boolean(res.isFallback));
+        }
       })
       .catch((err) => console.error("Failed to load offers", err));
   }, []);
 
-  const handleUse = (offer) => {
-    if (offer.route) navigate(offer.route);
-  };
+  const rowRef = useAutoScrollCarousel(offers.length);
 
   return (
     <div className="pb-card">
@@ -64,16 +82,22 @@ export default function PersonalizedBenefits() {
       <div className="pb-card__content">
         <img className="pb-card__robot" src={robotMascot} alt="" />
 
-        <div className="pb-card__offers">
+        <div className="pb-card__offers" ref={rowRef}>
           {offers.map((offer) => (
             <OfferCard
               key={offer.id}
               offer={{ ...offer, logoSrc: BRAND_LOGOS[offer.logo] }}
-              onUse={handleUse}
             />
           ))}
         </div>
       </div>
+
+      {isFallback && (
+        <p className="pb-card__fallback-note">
+          More deals for your picks are on the way — here's what's trending
+          meanwhile.
+        </p>
+      )}
     </div>
   );
 }

@@ -1,0 +1,160 @@
+.ppf-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 28px 24px 0;
+}
+
+.ppf-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ppf-header {
+  margin-bottom: 24px;
+}
+
+.ppf-title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #1a1a2e;
+}
+
+.ppf-accent {
+  color: #4e50bb;
+}
+
+.ppf-subtitle {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5e6977;
+  margin-top: 6px;
+}
+
+/* ── Category chips ──
+   Chips hug their content (Figma auto-layout), wrapping freely — they are
+   NOT equal-width grid cells. A CSS Grid here would stretch each row to
+   fill leftover flex space and blow the chips up into circles. */
+.ppf-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ppf-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--Primary-0, #4e50bb);
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 100%;
+  color: var(--Primary-0, #4e50bb);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ppf-chip__icon {
+  width: 22.4px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.ppf-chip.is-selected {
+  background: var(--Primary-0, #4e50bb);
+  border-color: var(--Primary-0, #4e50bb);
+  color: #ffffff;
+}
+
+/* ── Financial goal list ── */
+.ppf-goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ppf-goal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1a1a2e;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ppf-goal-row__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eeefff;
+  color: #4e50bb;
+  flex-shrink: 0;
+}
+
+.ppf-goal-row.is-selected {
+  border-color: #4e50bb;
+  background: #f6f6ff;
+}
+
+.ppf-goal-row.is-selected .ppf-goal-row__icon {
+  background: #4e50bb;
+  color: #ffffff;
+}
+
+/* ── Footer ── */
+.ppf-footer {
+  flex-shrink: 0;
+  padding: 16px 0 28px;
+}
+
+.ppf-continue {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(190.93deg, #4e50bb 8.07%, #5d5fce 91.93%);
+  color: #ffffff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.ppf-continue:active {
+  transform: scale(0.98);
+}
+
+.ppf-continue:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

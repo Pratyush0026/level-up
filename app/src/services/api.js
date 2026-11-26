@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
+export const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
 
 // ─────────────────────────────────────────────
 // Token helpers (localStorage)
@@ -111,9 +111,10 @@ export const authApi = {
 // User API
 // ─────────────────────────────────────────────
 export const userApi = {
-  getMe:    ()     => request('/users/me'),
-  updateMe: (body) => request('/users/me',       { method: 'PUT', body }),
-  getStats: ()     => request('/users/me/stats'),
+  getMe:             ()     => request('/users/me'),
+  updateMe:          (body) => request('/users/me',        { method: 'PUT', body }),
+  getStats:          ()     => request('/users/me/stats'),
+  updatePreferences: (body) => request('/users/preferences', { method: 'PATCH', body }),
 }
 
 // ─────────────────────────────────────────────
@@ -122,11 +123,21 @@ export const userApi = {
 export const walletApi = {
   getBalance:     ()       => request('/wallet/balance'),
   getLoanOffers:  ()       => request('/wallet/loan-offers'),
+  getQuickLimits: ()       => request('/wallet/quick-limits'),
   getTransactions:(page)   => request(`/wallet/transactions?page=${page || 1}`),
   createOrder:    (amount) => request('/wallet/razorpay/order',  { method: 'POST', body: { amount } }),
   verifyPayment:  (body)   => request('/wallet/razorpay/verify', { method: 'POST', body }),
   withdraw:       (body)   => request('/wallet/withdraw',        { method: 'POST', body }),
   applyLoan:      (body)   => request('/wallet/apply-loan',      { method: 'POST', body }),
+  updateAutoDeposit: (body) => request('/wallet/auto-deposit',   { method: 'PATCH', body }),
+}
+
+// ─────────────────────────────────────────────
+// Metal Prices API (gold/silver tracking)
+// ─────────────────────────────────────────────
+export const metalPricesApi = {
+  getRates:  () => request('/metal-prices/rates'),
+  getJourney:() => request('/metal-prices/journey'),
 }
 
 // ─────────────────────────────────────────────
@@ -151,9 +162,13 @@ export const tasksApi = {
 // Insights API
 // ─────────────────────────────────────────────
 export const insightsApi = {
-  getMonthly:     () => request('/insights/monthly'),
-  getHiddenMoney: () => request('/insights/hidden-money'),
-  getFutureYou:   () => request('/insights/future-you'),
+  getMonthly:       () => request('/insights/monthly'),
+  getHiddenMoney:   () => request('/insights/hidden-money'),
+  getFutureYou:     () => request('/insights/future-you'),
+  // Cheap, non-AI teaser for the Home widget — see benefitsApi.getOffers'
+  // scope split for the same "don't call the expensive endpoint on every
+  // Home visit" reasoning.
+  getFutureYouTeaser: () => request('/insights/future-you/teaser'),
 }
 
 // ─────────────────────────────────────────────
@@ -161,9 +176,16 @@ export const insightsApi = {
 // ─────────────────────────────────────────────
 export const benefitsApi = {
   getAll:             () => request('/benefits'),
+  getPreferenceOptions: () => request('/benefits/preference-options'),
   getRecommendations: () => request('/benefits/recommendations'),
-  getOffers:          () => request('/benefits/offers'),
+  // `scope: 'home'` gets the compact, preference-filtered Home card list;
+  // omit it for the full "Personalized Benefits" page (ranked, unfiltered).
+  getOffers:          ({ scope } = {}) => request(`/benefits/offers${scope ? `?scope=${scope}` : ''}`),
   getCoupons:         () => request('/benefits/coupons'),
+  getExpiringCoupons: () => request('/benefits/coupons/expiring'),
+  collectCoupon:      (couponId) => request(`/benefits/coupons/${couponId}/collect`, { method: 'POST' }),
+  availOffer:         (offerId) => request(`/benefits/offers/${offerId}/avail`, { method: 'POST' }),
+  getAvailedBenefits: () => request('/benefits/availed'),
 }
 
 // ─────────────────────────────────────────────
@@ -197,4 +219,80 @@ export const rewardsApi = {
    */
   redeem: (subscriptionId) =>
     request('/rewards/redeem', { method: 'POST', body: { subscriptionId } }),
+}
+
+// ─────────────────────────────────────────────
+// Wellness API (daily mood check-in + Energy Trend)
+// ─────────────────────────────────────────────
+export const wellnessApi = {
+  getToday: () => request('/wellness/today'),
+  /**
+   * @param {7|30} days
+   */
+  getTrend: (days = 7) => request(`/wellness/trend?days=${days}`),
+  getRecommendations: () => request('/wellness/recommendations'),
+  /**
+   * @param {'bad'|'low'|'okay'|'good'|'great'} mood
+   */
+  checkin: (mood) => request('/wellness/checkin', { method: 'POST', body: { mood } }),
+}
+
+// ─────────────────────────────────────────────
+// Health Benefits API (Wellness tab's benefit carousel + request forms)
+// ─────────────────────────────────────────────
+export const healthBenefitsApi = {
+  getAll: () => request('/health-benefits'),
+  /**
+   * @param {string} benefitId
+   * @param {Record<string, string>} formData
+   */
+  submitRequest: (benefitId, formData) =>
+    request(`/health-benefits/${benefitId}/request`, { method: 'POST', body: { formData } }),
+}
+
+// ─────────────────────────────────────────────
+// Tax Filing API
+// ─────────────────────────────────────────────
+export const taxFilingApi = {
+  /**
+   * @param {{ financialYear: string, employmentType: string, annualIncome: number }} body
+   */
+  submitRequest: (body) => request('/tax-filing/request', { method: 'POST', body }),
+}
+
+// ─────────────────────────────────────────────
+// Feedback API — the monthly "how's your experience" prompt
+// ─────────────────────────────────────────────
+export const feedbackApi = {
+  getStatus: () => request('/feedback/status'),
+  /**
+   * @param {{ sentiment: 'positive'|'negative', comment?: string }} body
+   */
+  submit: (body) => request('/feedback', { method: 'POST', body }),
+}
+
+// ─────────────────────────────────────────────
+// Stories API — real monthly activity counts backing the Wrapped slides
+// ─────────────────────────────────────────────
+export const storiesApi = {
+  getWrapped: () => request('/stories/wrapped'),
+}
+
+// ─────────────────────────────────────────────
+// Store API (product catalog, wallet checkout, purchase history)
+// ─────────────────────────────────────────────
+export const storeApi = {
+  /**
+   * @param {{ category?: string, brand?: string }} [filters]
+   */
+  getProducts: (filters = {}) => {
+    const params = new URLSearchParams()
+    if (filters.category) params.set('category', filters.category)
+    if (filters.brand) params.set('brand', filters.brand)
+    const query = params.toString()
+    return request(`/store/products${query ? `?${query}` : ''}`)
+  },
+  getProduct: (productId) => request(`/store/products/${productId}`),
+  purchase: (productId) => request(`/store/products/${productId}/purchase`, { method: 'POST' }),
+  getPurchases: () => request('/store/purchases'),
 }

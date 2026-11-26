@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #F6F6F9;
+  background: #FFFFFF;
 }
 
 .home-scroll {
@@ -31,6 +31,7 @@
   justify-content: space-between;
   margin-bottom: 12px;
   box-shadow: 0 8px 24px rgba(129,0,209,0.28);
+  margin-top: 15px;
 }
 
 .ls-card-left { flex: 1; }

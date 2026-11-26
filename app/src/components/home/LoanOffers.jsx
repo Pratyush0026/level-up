@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { walletApi } from "../../services/api";
+import { useAutoScrollCarousel } from "../../hooks/useAutoScrollCarousel";
 import LoanOfferCard from "./LoanOfferCard";
 import "./LoanOfferCard.css";
 import "./LoanOffers.css";
@@ -18,6 +19,8 @@ export default function LoanOffers() {
       .catch((err) => console.error("Failed to load loan offers", err));
   }, []);
 
+  const rowRef = useAutoScrollCarousel(offers.length);
+
   if (!offers.length) return null;
 
   const handleApply = (offer) => {
@@ -30,7 +33,7 @@ export default function LoanOffers() {
     <section className="loan-offers">
       <h2 className="loan-offers__title">Loan offers</h2>
 
-      <div className="loan-offers__row">
+      <div className="loan-offers__row" ref={rowRef}>
         {offers.map((offer) => (
           <LoanOfferCard key={offer.id} offer={offer} onApply={handleApply} />
         ))}

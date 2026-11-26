@@ -1,12 +1,14 @@
 import "./GreetingHeader.css";
 
 // ── Icon imports — drop your Figma SVGs into src/assets/icons/home/ ──
-import notificationIcon from "../../assets/icons/notification-bell.svg";
+import notificationUnreadIcon from "../../assets/icons/notification-bell.svg";
+import notificationReadIcon from "../../assets/icons/notification-bell-no-unread.svg";
 import defaultAvatar from "../../assets/icons/default-avatar.svg";
 
 export default function GreetingHeader({
   name,
   avatarUrl,
+  hasUnreadNotifications,
   onNotificationClick,
   onProfileClick,
 }) {
@@ -24,7 +26,7 @@ export default function GreetingHeader({
           onClick={onNotificationClick}
           aria-label="Notifications"
         >
-          <img src={notificationIcon} alt="" />
+          <img src={hasUnreadNotifications ? notificationUnreadIcon : notificationReadIcon} alt="" />
         </button>
 
         <button

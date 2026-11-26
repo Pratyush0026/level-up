@@ -1,0 +1,55 @@
+.ai-floater {
+  position: absolute;
+  right: 25px;
+  bottom: 102px;
+  z-index: 550;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.ai-floater:active {
+  transform: scale(2);
+}
+
+.ai-floater__img {
+  width: 122px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  animation: ai-floater-heartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes ai-floater-heartbeat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.12); }
+  30%      { transform: scale(0.97); }
+  45%      { transform: scale(1.06); }
+  60%      { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-floater__img {
+    animation: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .ai-floater {
+    right: 8px;
+    bottom: 96px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .ai-floater__img {
+    width: 80px;
+  }
+}

@@ -17,5 +17,9 @@ router.get('/monthly',      protect, aiLimiter, insightsController.getMonthlyIns
 // DB reads only, so it doesn't need the same expensive-API rate limit.
 router.get('/hidden-money', protect, insightsController.getHiddenMoney)
 router.get('/future-you',   protect, aiLimiter, insightsController.getFutureYou)
+// Also not AI-generated — the cheap rule-based teaser shown on Home, so it
+// can be called on every Home visit without eating into the future-you
+// page's AI rate-limit budget.
+router.get('/future-you/teaser', protect, insightsController.getFutureYouTeaser)
 
 module.exports = router

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, History } from "lucide-react";
 import { resolveSearchRoute } from "../../utils/searchNavigation";
+import { useTypewriterPlaceholder } from "../../hooks/useTypewriterPlaceholder";
 import "./SmartSearchBar.css";
 
 // ── Icon imports — drop your Figma SVGs into src/assets/icons/ ──
@@ -14,6 +15,18 @@ const DEFAULT_RECENT_SEARCHES = [
   "Any good deals?",
   "Facing a problem",
   "Latest offers",
+];
+
+// Real, working example queries — each one resolves to an actual screen
+// via searchNavigation.js — cycled in the collapsed search bar so it
+// teaches what the search can do instead of showing one static hint.
+const SEARCH_PLACEHOLDER_PHRASES = [
+  "Ask me anything about benefits",
+  "Show my rewards",
+  "Any good deals today?",
+  "Check today's gold rate",
+  "What's my wallet balance?",
+  "Latest coupons for you",
 ];
 
 function loadRecentSearches() {
@@ -31,8 +44,8 @@ export default function SmartSearchBar() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [hint, setHint] = useState("");
   const [recentSearches, setRecentSearches] = useState(loadRecentSearches);
+  const typedPlaceholder = useTypewriterPlaceholder(SEARCH_PLACEHOLDER_PHRASES);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,16 +75,15 @@ export default function SmartSearchBar() {
 
   const goToQuery = useCallback(
     (text) => {
-      const route = resolveSearchRoute(text);
-      if (!route) {
-        setHint("Couldn't find a matching screen for that yet.");
-        return;
-      }
+      const result = resolveSearchRoute(text);
+      if (!result) return;
+
+      // Even a low-confidence guess still lands on a useful screen (see
+      // searchNavigation.js) instead of a dead end, so this always navigates.
       saveRecentSearch(text);
       setQuery("");
-      setHint("");
       setIsOpen(false);
-      navigate(route);
+      navigate(result.path);
     },
     [navigate, saveRecentSearch],
   );
@@ -81,6 +93,19 @@ export default function SmartSearchBar() {
     if (query.trim()) goToQuery(query.trim());
   };
 
+  // Backup path independent of the form's native submit event — some
+  // mobile keyboards' "Go"/"Search" action key don't reliably fire one,
+  // and a lingering browser autocomplete suggestion can eat the first
+  // Enter press instead of submitting. `isComposing` guard so this
+  // doesn't fire mid-keystroke for IME input (e.g. typing accented or
+  // CJK characters).
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      if (query.trim()) goToQuery(query.trim());
+    }
+  };
+
   const handleClearRecent = () => {
     setRecentSearches([]);
     localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify([]));
@@ -88,7 +113,6 @@ export default function SmartSearchBar() {
 
   const closeOverlay = () => {
     setIsOpen(false);
-    setHint("");
   };
 
   return (
@@ -97,10 +121,12 @@ export default function SmartSearchBar() {
         type="button"
         className="smart-search-trigger"
         onClick={() => setIsOpen(true)}
+        aria-label="Ask anything about benefits"
       >
         <img className="smart-search-trigger__icon" src={aiSparkleIcon} alt="" />
-        <span className="smart-search-trigger__placeholder">
-          Ask me anything about benefits
+        <span className="smart-search-trigger__placeholder" aria-hidden="true">
+          {typedPlaceholder}
+          <span className="smart-search-trigger__caret" />
         </span>
         <img className="smart-search-trigger__search-icon" src={searchIcon} alt="" />
       </button>
@@ -127,11 +153,10 @@ export default function SmartSearchBar() {
               ref={inputRef}
               className="search-overlay__input"
               type="text"
+              autoComplete="off"
               value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                if (hint) setHint("");
-              }}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={handleKeyDown}
               placeholder="Ask me anything about benefits"
             />
             <button
@@ -142,8 +167,6 @@ export default function SmartSearchBar() {
               <img src={searchIcon} alt="" />
             </button>
           </form>
-
-          {hint && <p className="search-overlay__hint">{hint}</p>}
 
           {recentSearches.length > 0 && (
             <div className="search-overlay__recent">

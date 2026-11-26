@@ -11,6 +11,11 @@
   --primary-700: #1A002A;
   --primary-base: #8100D1;
 
+  /* Indigo – used by newer screens (onboarding, financial agent, feedback).
+     Several components already reference var(--Primary-0, #4e50bb) with a
+     hardcoded fallback; defining it here just makes that token real. */
+  --Primary-0: #4e50bb;
+
   /* Secondary – Lightning Yellow */
   --secondary-base: #F4A230;
   --secondary-300: #F8C783;

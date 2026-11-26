@@ -1,0 +1,100 @@
+.money-assistant-card {
+  background: #fbfbfc;
+  border: 1px solid #f0f0f0;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.money-assistant-card__eyebrow {
+  font-family: "Sarabun", sans-serif;
+  font-size: 13px;
+  color: #8a8a8e;
+  margin-bottom: 6px;
+}
+
+.money-assistant-card__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.money-assistant-card__heading {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1a1a2e;
+}
+
+.money-assistant-card__ai-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: #eeefff;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  color: #4e50bb;
+}
+
+.money-assistant-card__ai-badge img {
+  width: 9.5px;
+  height: 12px;
+}
+
+.money-assistant-card__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.money-assistant-card__prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 100px;
+  border: 1px solid #ededed;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1a1a2e;
+  white-space: nowrap;
+}
+
+.money-assistant-card__prompt img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.money-assistant-card__input {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 100px;
+  border: none;
+  background: #f6f6f9;
+  cursor: pointer;
+  color: #959596;
+  text-align: left;
+}
+
+.money-assistant-card__input span {
+  font-family: "Sarabun", sans-serif;
+  font-size: 14px;
+  color: inherit;
+}

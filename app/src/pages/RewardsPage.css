@@ -60,57 +60,46 @@
 
 /* ── Reward balance card ── */
 .balance-card {
-  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
-  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFFFFF 0%, #EDEFED 50%, #FFFFFF 100%);
+  border: 1px solid #E5E5E5;
+  border-radius: 16px;
+  min-height: 128px;
   padding: 20px;
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #1A1A2E;
   margin-bottom: 16px;
-  box-shadow: 0 8px 24px rgba(129, 0, 209, 0.28);
+}
+
+.balance-card-left {
+  position: relative;
+  z-index: 1;
 }
 
 .balance-card-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 16px;
-}
-
-.balance-main-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.balance-wallet-icon {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  flex-shrink: 0;
-  /* drop-shadow so the 3-D wallet pops on the purple bg */
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
-}
-
-.balance-pts-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  color: #1A1A2E;
+  margin-bottom: 10px;
 }
 
 .balance-pts {
-  font-size: 40px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1;
-  /* yellow/gold — matches the Figma exactly */
-  color: #F5C842;
+  color: #F5A623;
   letter-spacing: -1px;
+  margin-bottom: 4px;
 }
 
 .balance-label {
   font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 2px;
+  color: #8A8A9E;
+  margin-bottom: 10px;
 }
 
 .balance-footer {
@@ -122,18 +111,27 @@
 
 .balance-rupee {
   font-weight: 700;
-  /* teal-green as in the Figma */
-  color: #3DD6A3;
+  color: #1A1A2E;
 }
 
 .balance-dot {
   font-size: 6px;
-  color: rgba(255, 255, 255, 0.4);
+  color: #B7B7C4;
 }
 
 .balance-updated {
-  color: rgba(255, 255, 255, 0.7);
+  color: #8A8A9E;
   font-weight: 500;
+}
+
+.balance-piggy-icon {
+  position: absolute;
+  right: 4px;
+  bottom: -10px;
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 /* ── Leaderboard card ── */

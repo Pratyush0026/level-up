@@ -1,0 +1,6 @@
+<!-- Placeholder — swap for your own image export, keep the same filename/path -->
+<svg width="200" height="110" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="110" fill="#539CEC"/>
+  <circle cx="100" cy="55" r="26" fill="#6BAEEF"/>
+  <path d="M100 44C96 40 90 42 90 49C90 55 94 58 96 65C97 68 101 68 102 65C104 58 108 55 108 49C108 42 104 40 100 44Z" fill="#ffffff"/>
+</svg>

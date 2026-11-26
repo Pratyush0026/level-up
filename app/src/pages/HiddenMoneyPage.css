@@ -29,26 +29,20 @@
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   font-size: 16px;
+  flex-shrink: 0;
 }
 
 .hm-title {
   font-size: 17px;
   font-weight: 800;
   color: #1A1A2E;
-}
-
-.hm-info {
-  width: 36px;
-  height: 36px;
-  background: transparent;
-  border: none;         
-  outline: none;        
-  box-shadow: none;     
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 8px;
 }
 
 /* Banner */
@@ -59,14 +53,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 24px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
 .hm-banner-label { font-size: 13px; color: var(--neutral-500); margin-bottom: 4px; }
-.hm-banner-amount { font-size: 28px; font-weight: 800; color: #1A1A2E; }
+.hm-banner-amount { font-size: 28px; font-weight: 800; color: #1A1A2E; line-height: 1.2; }
 .hm-banner-per { font-size: 14px; font-weight: 500; color: var(--neutral-500); }
 .hm-banner-year { font-size: 12px; color: var(--neutral-500); margin-top: 4px; }
+.hm-piggy { flex-shrink: 0; }
 
 /* Section title */
 .hm-section-title {
@@ -107,46 +103,103 @@
 }
 
 .hm-card-body { flex: 1; min-width: 0; }
-.hm-card-title { font-size: 14px; font-weight: 700; color: #1A1A2E; margin-bottom: 2px; }
+
+.hm-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 2px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .hm-card-amount { font-size: 15px; font-weight: 800; color: #1A1A2E; }
 .hm-card-per { font-size: 12px; font-weight: 500; color: var(--neutral-500); }
 .hm-card-sub { font-size: 12px; color: var(--neutral-500); margin-top: 2px; }
 
+/* Chevron — a real scalable icon instead of a unicode glyph, rotates
+   smoothly on expand instead of swapping characters. */
 .hm-chevron {
-  font-size: 12px;
-  color: var(--neutral-400);
-  transition: transform 0.2s;
   flex-shrink: 0;
+  color: var(--neutral-400);
+  transition: transform 0.25s ease, color 0.25s ease;
 }
-.hm-chevron.open { color: var(--primary-base); }
 
-/* Expanded children */
+.hm-chevron.open {
+  color: var(--primary-base);
+  transform: rotate(180deg);
+}
+
+/* Expanded panel — animated via grid-template-rows so it grows/shrinks to
+   its real content height instead of a jump-cut mount/unmount. */
+.hm-children-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+.hm-children-wrap.open {
+  grid-template-rows: 1fr;
+}
+
+.hm-children-inner {
+  overflow: hidden;
+}
+
 .hm-children {
-  border-top: 1px solid var(--neutral-100);
-  padding: 4px 0;
+  padding: 4px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #F9F9FB;
+  border-top: 1px solid #ECECF1;
 }
 
-.hm-child-row {
+.hm-children-desc {
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--neutral-600);
+  line-height: 1.5;
+}
+
+.hm-action-btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-base);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--neutral-100);
+  justify-content: center;
+  transition: transform 0.1s, opacity 0.15s;
 }
 
-.hm-child-row:last-child { border-bottom: none; }
+.hm-action-btn:active { transform: scale(0.98); }
+.hm-action-btn:disabled { opacity: 0.7; cursor: default; }
 
-.hm-child-icon {
-  width: 36px; height: 36px;
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--neutral-100);
-  flex-shrink: 0;
+.hm-action-done {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green, #3da16c);
+  background: var(--green-light, #F1F9F3);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-align: center;
 }
 
-.hm-child-label { flex: 1; font-size: 14px; font-weight: 600; color: #1A1A2E; }
-.hm-child-amount { font-size: 13px; font-weight: 700; color: #1A1A2E; }
+.hm-action-error {
+  font-size: 12px;
+  color: #e0546b;
+}
 
 /* CTA */
 .hm-cta-wrap {

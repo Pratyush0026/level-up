@@ -1,0 +1,79 @@
+.energy-trend {
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 18px 16px 16px;
+  box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.04);
+}
+
+.energy-trend__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.energy-trend__title {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1a1a2e;
+}
+
+.energy-trend__range-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.energy-trend__range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 100px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: #1a1a2e;
+  white-space: nowrap;
+}
+
+.energy-trend__range-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  min-width: 140px;
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.energy-trend__range-option {
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+.energy-trend__range-option.is-active {
+  background: #eeefff;
+  color: #4e50bb;
+  font-weight: 600;
+}

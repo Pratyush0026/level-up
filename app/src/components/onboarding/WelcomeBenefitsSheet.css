@@ -1,0 +1,112 @@
+
+.wbs-root {
+  position: absolute;
+  inset: 0;
+  z-index: 1001;
+}
+
+.wbs-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 35, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: wbs-scrim-in 0.32s ease;
+}
+
+@keyframes wbs-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wbs-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 20px 32px;
+  background: #ffffff;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.2);
+  animation: wbs-sheet-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes wbs-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.wbs-illustration {
+  width: 137px;
+  height: 140px;
+  filter: drop-shadow(0 10px 18px rgba(78, 80, 187, 0.28));
+  animation: wbs-illustration-float 2.8s ease-in-out infinite;
+}
+
+@keyframes wbs-illustration-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.wbs-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wbs-title-line1 {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  text-align: center;
+  color: #1a1a2e;
+}
+
+.wbs-title-line2 {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  text-align: center;
+  color: #4e50bb;
+}
+
+.wbs-subtitle {
+  font-family: "Sarabun", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  text-align: center;
+  color: #676767;
+}
+
+.wbs-cta {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--Primary-0, #4e50bb);
+  font-family: "Sarabun", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.wbs-cta:active {
+  transform: scale(0.98);
+}

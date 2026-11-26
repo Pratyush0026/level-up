@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { walletApi } from '../services/api'
+import AppHeader from '../components/AppHeader'
 import Navbar from '../components/Navbar'
+import walletIcon from '../assets/icons/wallet-icon.svg'
 import './WalletPage.css'
 
 function loadRazorpayScript() {
@@ -224,6 +226,8 @@ export default function WalletPage() {
 
   return (
     <div className="wallet-root">
+      <AppHeader />
+
       <div className="wallet-scroll">
         <h2 className="wallet-heading">Wallet</h2>
 
@@ -234,11 +238,9 @@ export default function WalletPage() {
           <div className="wbc-left">
             <p className="wbc-label">Total savings</p>
             <p className="wbc-amount">₹{balanceInfo.balance.toLocaleString('en-IN')}</p>
-            <p className="wbc-change">↑ ₹{balanceInfo.monthSaved.toLocaleString('en-IN')} this month</p>
+            <p className="wbc-change"><span className="wbc-change-arrow">↑</span> {balanceInfo.monthSaved.toLocaleString('en-IN')} <span className="wbc-change-muted">this month</span></p>
           </div>
-          <div className="wbc-icon">
-            <span style={{ fontSize: '48px' }}>👛</span>
-          </div>
+          <img src={walletIcon} alt="" className="wbc-icon" />
         </div>
 
         {/* Action buttons */}

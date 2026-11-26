@@ -22,20 +22,36 @@
 
 /* Balance card */
 .wallet-balance-card {
-  background: linear-gradient(135deg, #8100D1 0%, #4D007D 100%);
-  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFFFFF 0%, #EDEFED 50%, #FFFFFF 100%);
+  border: 1px solid #E5E5E5;
+  border-radius: 16px;
+  min-height: 128px;
   padding: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
-  box-shadow: 0 8px 24px rgba(129,0,209,0.28);
-  color: #fff;
+  color: #1A1A2E;
 }
 
-.wbc-label { font-size: 13px; opacity: 0.8; margin-bottom: 6px; }
-.wbc-amount { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
-.wbc-change { font-size: 12px; opacity: 0.75; }
+.wbc-label { font-size: 14px; font-weight: 700; color: #1A1A2E; margin-bottom: 10px; }
+.wbc-amount { font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 8px; color: #00A870; }
+.wbc-change { font-size: 13px; font-weight: 700; color: #1A1A2E; }
+.wbc-change-arrow { color: #00A870; }
+.wbc-change-muted { font-weight: 500; color: #8A8A9E; }
+
+.wbc-left { position: relative; z-index: 1; }
+
+.wbc-icon {
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  width: 108px;
+  height: auto;
+  pointer-events: none;
+}
 
 /* Action buttons */
 .wallet-actions {
@@ -153,6 +169,12 @@
 .wallet-modal-card {
   width: 100%;
   max-width: 480px;
+  /* Longer forms (e.g. the health-checkup request) can be taller than the
+     viewport — without a height cap + internal scroll, the overlay's
+     centering/bottom-anchoring pushes the top (and the header with it)
+     off-screen with no way to reach it. */
+  max-height: 85vh;
+  overflow-y: auto;
   background: #fff;
   border-radius: 24px 24px 0 0;
   padding: 24px 20px 32px;
@@ -170,10 +192,14 @@
 }
 
 .modal-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
+  padding-top: 2px;
 }
 
 .modal-header h3 {

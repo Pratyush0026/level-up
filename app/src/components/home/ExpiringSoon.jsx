@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { insightsApi } from "../../services/api";
+import { benefitsApi } from "../../services/api";
 import "./ExpiringSoon.css";
 
 // ── Icon imports — drop your Figma SVGs into src/assets/icons/ ──
@@ -9,22 +9,18 @@ import giftIllustration from "../../assets/icons/gift-illustration.svg";
 
 export default function ExpiringSoon() {
   const navigate = useNavigate();
-  const [expiringAmount, setExpiringAmount] = useState(null);
+  const [expiringCount, setExpiringCount] = useState(0);
 
   useEffect(() => {
-    insightsApi
-      .getHiddenMoney()
+    benefitsApi
+      .getExpiringCoupons()
       .then((res) => {
-        if (!res.success) return;
-        const couponItem = (res.items || []).find(
-          (item) => item.category === "coupons",
-        );
-        if (couponItem) setExpiringAmount(couponItem.amount);
+        if (res.success) setExpiringCount((res.coupons || []).length);
       })
       .catch((err) => console.error("Failed to load expiring coupons", err));
   }, []);
 
-  if (!expiringAmount) return null;
+  if (!expiringCount) return null;
 
   return (
     <div className="expiring-soon">
@@ -34,13 +30,13 @@ export default function ExpiringSoon() {
           <span>Expiring soon</span>
         </div>
         <p className="expiring-soon__desc">
-          You have ₹{expiringAmount.toLocaleString("en-IN")} worth of coupons
+          You have {expiringCount} coupon{expiringCount === 1 ? "" : "s"}{" "}
           expiring this week
         </p>
         <button
           type="button"
           className="expiring-soon__view-all"
-          onClick={() => navigate("/benefits-plus")}
+          onClick={() => navigate("/expiring-soon")}
         >
           View all
         </button>

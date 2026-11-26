@@ -1,0 +1,8 @@
+/* Sits as a direct child of each page's zero-padding "-root" flex column,
+   above its "-scroll" div — spans full width with no negative-margin
+   bleed hack needed, since there's no parent padding to escape. */
+.app-header {
+  flex-shrink: 0;
+  padding: 20px 16px 20px;
+  background: linear-gradient(180deg, #8789db 0%, #181952 100%);
+}
